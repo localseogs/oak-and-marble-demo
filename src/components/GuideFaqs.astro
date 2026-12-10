@@ -1,0 +1,27 @@
+---
+interface Faq {
+	question: string;
+	answer: string;
+}
+
+interface Props {
+	items: Faq[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="guide-faqs">
+	{
+		items.map((item, index) => (
+			<details class="guide-faq">
+				<summary>
+					<span class="guide-faq-index">{String(index + 1).padStart(2, '0')}</span>
+					<h3 class="guide-faq-q">{item.question}</h3>
+					<span class="guide-faq-mark" aria-hidden="true"></span>
+				</summary>
+				<p class="guide-faq-a">{item.answer}</p>
+			</details>
+		))
+	}
+</div>

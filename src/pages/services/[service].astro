@@ -1,0 +1,15 @@
+---
+import ServiceLeaf from '../../components/ServiceLeaf.astro';
+import { services } from '../../data/home';
+
+export function getStaticPaths() {
+	return services.map((service) => ({
+		params: { service: service.slug },
+	}));
+}
+
+const service = services.find((item) => item.slug === Astro.params.service);
+if (!service) throw new Error(`Missing service: ${Astro.params.service}`);
+---
+
+<ServiceLeaf service={service} />

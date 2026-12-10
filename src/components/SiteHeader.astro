@@ -1,25 +1,35 @@
 ---
 import wordmarkIvory from '../assets/brand/wordmark-ivory.png';
 import wordmarkChestnut from '../assets/brand/wordmark-chestnut.png';
-import { sitePath } from '../lib/site-path';
+import { services } from '../data/home';
+import { rooms } from '../data/investment';
+import { isCurrent, isInSection, sitePath } from '../lib/site-path';
 
 interface Props {
 	current?: string;
 }
 
 const { current } = Astro.props;
+const onInvestmentGuide = isInSection(Astro.url.pathname, '/investment-guide');
+const onInvestmentHub = isCurrent(Astro.url.pathname, '/investment-guide');
+const onServicesHub = isCurrent(Astro.url.pathname, '/what-we-do');
+const onServices = onServicesHub || services.some((service) => isCurrent(Astro.url.pathname, service.href));
+const serviceLinks = ['kitchen', 'whole-home', 'bathroom'].flatMap((slug) => {
+	const service = services.find((item) => item.slug === slug);
+	return service ? [service] : [];
+});
 ---
 
 <header class="site-header" id="top">
 	<a class="skip" href="#content">Skip to content</a>
 	<div class="header-bar">
-		<a class="logo" href={sitePath('/')}>
+		<a class="logo" href={sitePath('/')} aria-label="Oak & Marble. Design, build, remodel.">
 			<img
 				class="logo-on-photo"
 				src={wordmarkIvory.src}
 				width={wordmarkIvory.width}
 				height={wordmarkIvory.height}
-				alt="Oak & Marble. Design, build, remodel."
+				alt=""
 			/>
 			<img
 				class="logo-on-ivory"
@@ -35,14 +45,52 @@ const { current } = Astro.props;
 		</button>
 		<nav id="site-nav" class="site-nav" aria-label="Primary">
 			<div class="nav-side nav-side-start">
-				<a href={sitePath('/#services')}>What We Do</a>
-				<a href={sitePath('/#about')}>Our Story</a>
-				<a href={sitePath('/#process')}>Our Process</a>
+				<div class="nav-item">
+					<a
+						href={sitePath('/what-we-do')}
+						aria-current={onServicesHub ? 'page' : onServices ? 'true' : undefined}
+					>
+						What We Do
+					</a>
+					<div id="services-menu" class="nav-drop">
+						{
+							serviceLinks.map((service) => (
+								<a
+									href={sitePath(service.href)}
+									aria-current={isCurrent(Astro.url.pathname, service.href) ? 'page' : undefined}
+								>
+									{service.title}
+								</a>
+							))
+						}
+					</div>
+				</div>
+				<a href={sitePath('/our-story')} aria-current={current === 'our-story' ? 'page' : undefined}>Our Story</a>
+				<a href={sitePath('/our-process')} aria-current={current === 'our-process' ? 'page' : undefined}>Our Process</a>
 			</div>
 			<div class="nav-side nav-side-end">
-				<a href={sitePath('/#work')}>Our Work</a>
-				<a href={sitePath('/costs-guide')} aria-current={current === 'costs-guide' ? 'page' : undefined}>Costs Guide</a>
-				<a href={sitePath('/#inquire')}>Inquire</a>
+				<a href={sitePath('/our-work')} aria-current={current === 'our-work' ? 'page' : undefined}>Our Work</a>
+				<div class="nav-item">
+					<a
+						href={sitePath('/investment-guide')}
+						aria-current={onInvestmentHub ? 'page' : onInvestmentGuide ? 'true' : undefined}
+					>
+						Investment Guide
+					</a>
+					<div id="guide-menu" class="nav-drop">
+						{
+							rooms.map((room) => (
+								<a
+									href={sitePath(`/investment-guide/${room.id}`)}
+									aria-current={isCurrent(Astro.url.pathname, `/investment-guide/${room.id}`) ? 'page' : undefined}
+								>
+									{room.kicker}
+								</a>
+							))
+						}
+					</div>
+				</div>
+				<a href={sitePath('/inquire')} aria-current={current === 'inquire' ? 'page' : undefined}>Inquire</a>
 			</div>
 		</nav>
 	</div>

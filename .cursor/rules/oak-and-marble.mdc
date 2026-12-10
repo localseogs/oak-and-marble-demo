@@ -7,7 +7,7 @@ alwaysApply: true
 
 Public name is **Oak & Marble**. Lockup line: Design · Build · Remodel. Never “Marble & Oak.”
 
-Boutique design-build remodeling for homeowners in Colleyville and nearby North Texas. Kitchen design and remodeling is the primary service. Whole-home and bathroom remodeling are core. Do not offer or imply new-home construction, general contracting, or standalone cabinetry or carpentry.
+Boutique design-build remodeling for homeowners in Colleyville, Southlake, Westlake, the Park Cities (Highland Park and University Park), and Dallas–Fort Worth. Kitchen design and remodeling is the primary service. Whole-home and bathroom remodeling are core. Do not offer or imply new-home construction, general contracting, or standalone cabinetry or carpentry. Do not publish a street address until one is confirmed.
 
 Voice is warm, clear, and human. Lead line: “Thoughtfully designed. Beautifully remodeled.” No inflated luxury claims or sales language. Do not present concept photos, stock photos, or supplier names as Oak & Marble projects or as an exclusive dealer relationship.
 
@@ -27,7 +27,11 @@ Titles and body use Montserrat through `--font-sans`. The wordmark stays artwork
 
 - Team experience is 10+ years. The company is a new independent brand, not a 10-year-old firm.
 - 2-year labor and materials warranty, subject to the project warranty terms.
-- Consultation is complimentary. The design fee is separate and is not credited toward construction.
-- Typical project cost or cost range, not a quote or starting price: a large, finish-only kitchen at a basic level is $120,000–$170,000. Bathroom $75,000. Appliance purchase is not included in the kitchen range. Whole-home work is quoted from the approved design.
+- Consultation is complimentary. Do not add a limited-time or expiration claim.
+- Design is its own engagement, so the client owns a complete, buildable plan before construction is priced. Do not repeat “not credited toward construction” on the website. That belongs in the contract.
+- Approved planning ranges on the Investment Guide, not a quote or a starting price. Kitchen design and build: Compact Refined $130,000–$185,000, Signature $175,000–$250,000, Bespoke $240,000–$360,000+; Family Refined $150,000–$220,000, Signature $210,000–$320,000, Bespoke $310,000–$450,000+; Gathering Refined $155,000–$250,000, Signature $220,000–$360,000, Bespoke $350,000–$600,000+. Most kitchens are Signature. Appliance purchase is separate, typically about $25,000–$75,000.
+- Bath design and build: Primary Refined $75,000–$110,000, Signature $110,000–$140,000, Bespoke $140,000–$250,000+. Guest Refined $35,000–$50,000, Signature $50,000–$70,000, Bespoke $70,000+. Powder rooms are quoted after a visit. Most baths are Signature. Whole-home work is quoted from the approved design.
+- Do not describe the work as basic, entry-level, finish-only, or budget. Withdrawn figures that must not return: a large finish-only kitchen at $120,000–$170,000, and a bathroom stated as a single $75,000 figure.
+- Do not state that financing is or is not offered, unless a future FAQ is specifically requested.
 
-Approved nav: What We Do, Our Story, Our Process, Our Work, Costs Guide, Inquire. Our Story is the about section. Costs Guide is its own page at `/costs-guide`. Keep location pages out of the main menu. Do not present concept photos, stock photos, or supplier names as Oak & Marble projects.
+Approved nav: What We Do, Our Story, Our Process, Our Work, Investment Guide, Inquire. Our Story is the about section. Investment Guide is its own page at `/investment-guide`. `/costs-guide` and `/investment` redirect there. Keep location pages out of the main menu. Do not present concept photos, stock photos, or supplier names as Oak & Marble projects.

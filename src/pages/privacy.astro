@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { company } from '../data/home';
+import InquireSection from '../components/InquireSection.astro';
+import { sitePath } from '../lib/site-path';
+
+const description =
+	'How Oak & Marble handles a note about kitchen remodeling in Dallas–Fort Worth. The form opens your email app. Inquire when you are ready.';
+---
+
+<Base title={`Privacy — ${company.name}`} description={description}>
+	<SiteHeader />
+	<main id="content" class="prose-page">
+		<article class="prose-inner">
+			<p class="kicker">Privacy</p>
+			<h1>What this remodeling site keeps.</h1>
+			<p class="prose-date">November 20, 2026</p>
+			<p>
+				Oak &amp; Marble uses this website to describe design-build remodeling for homeowners in {company.serviceArea}. The site does not ask you to create an account, and it does not run a mailing list.
+			</p>
+			<h2>The inquiry form</h2>
+			<p>
+				The form asks for your name, email, project type, and message, and a phone number if you want to
+				leave one. The inquire page asks those one question at a time, and also asks where the house is
+				and when you hope to begin. Sending it opens your own email app with that message addressed to
+				<a href={`mailto:${company.email}`}>{company.email}</a>. The website does not store the form on a
+				server. The message exists in your email, and in ours once you send it.
+			</p>
+			<p>
+				We use what you send to answer you about a possible kitchen, bathroom, or whole-home remodel. We do
+				not sell that information, and we do not pass it to a data broker.
+			</p>
+			<h2>What the site does not collect</h2>
+			<p>
+				This site does not use advertising cookies, and it does not include a third-party analytics tracker.
+			</p>
+			<p>
+				The host that serves the pages may keep ordinary connection logs, such as an address and the page
+				requested. That is part of publishing a website. Oak &amp; Marble does not use those logs to build a
+				profile of visitors.
+			</p>
+			<h2>Email</h2>
+			<p>
+				If you write to {company.email}, we keep the correspondence so we can reply and, if a project goes
+				ahead, so the design and the scope stay clear. You can ask what we have from you, or ask us to delete
+				a conversation that is not part of an active project, by writing to the same address.
+			</p>
+			<h2>A question about this page</h2>
+			<p>
+				Write to <a href={`mailto:${company.email}`}>{company.email}</a>, or read the
+				<a href={sitePath('/terms')}>terms &amp; conditions</a>.
+			</p>
+		</article>
+	</main>
+	<InquireSection />
+	<SiteFooter />
+</Base>

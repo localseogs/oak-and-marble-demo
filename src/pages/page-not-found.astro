@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { company, processPhoto } from '../data/home';
+import { sitePath } from '../lib/site-path';
+
+const description =
+	'This page is not on the Oak & Marble site. Return home, or inquire about kitchen remodeling in Dallas–Fort Worth.';
+---
+
+<Base title={`Page not found — ${company.name}`} description={description}>
+	<SiteHeader />
+	<main id="content" class="missing">
+		<figure class="missing-figure">
+			<img
+				src={processPhoto.image.src}
+				width={processPhoto.image.width}
+				height={processPhoto.image.height}
+				alt={processPhoto.alt}
+				title={processPhoto.title}
+				style={`object-position: ${processPhoto.focus}`}
+				decoding="async"
+			/>
+		</figure>
+		<div class="missing-copy">
+			<p class="missing-index">404</p>
+			<h1>This remodeling page is not here.</h1>
+			<a class="hero-touch missing-home" href={sitePath('/')}>
+				<span>Back to the home page</span>
+				<span class="hero-touch-arrow" aria-hidden="true"></span>
+			</a>
+		</div>
+	</main>
+</Base>

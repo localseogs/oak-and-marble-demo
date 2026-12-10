@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { company } from '../data/home';
+import InquireSection from '../components/InquireSection.astro';
+import { sitePath } from '../lib/site-path';
+
+const description =
+	'Terms for reading Oak & Marble kitchen remodeling ranges in Dallas–Fort Worth. A project agreement is separate. Inquire when you are ready to talk.';
+---
+
+<Base title={`Terms & Conditions — ${company.name}`} description={description}>
+	<SiteHeader />
+	<main id="content" class="prose-page">
+		<article class="prose-inner">
+			<p class="kicker">Terms &amp; Conditions</p>
+			<h1>How to read this remodeling site.</h1>
+			<p class="prose-date">December 7, 2026</p>
+			<p>
+				This website describes Oak &amp; Marble, a design-build remodeling practice for homeowners in {company.serviceArea}. Kitchen design and remodeling is the primary service. Bathroom remodeling and
+				whole-home remodeling are part of the work. The site is here to explain that work. It is not a
+				contract, a bid, or an offer to build a new house.
+			</p>
+			<h2>Investment</h2>
+			<p>
+				The <a href={sitePath('/investment-guide')}>Investment Guide</a> publishes planning ranges for kitchen
+				and bath design and build work, across Refined, Signature, and Bespoke. A kitchen is shown from
+				$130,000 to $600,000 or more. A primary bath is shown from $75,000 to $250,000 or more. A guest bath
+				is shown from $35,000. Powder rooms are quoted after we see the space. Appliance purchase is separate
+				from the kitchen ranges. Whole-home work is quoted from the approved design.
+			</p>
+			<p>
+				These ranges show what clients typically invest. The design sets the final number. After the
+				design and the materials are agreed, you receive a locked price for that scope. If the scope later
+				changes, the price is revised in writing before the new work proceeds.
+			</p>
+			<h2>Consultation and design</h2>
+			<p>
+				The initial consultation is complimentary. Design is its own engagement, so you own a complete,
+				buildable plan before construction is priced. Construction is then estimated from that plan and the
+				agreed scope.
+			</p>
+			<h2>Warranty</h2>
+			<p>
+				A two-year warranty covers labor and materials, subject to the project warranty terms. The warranty
+				belongs to the project agreement, not to this website. Nothing on these pages changes those terms.
+			</p>
+			<h2>Photographs</h2>
+			<p>
+				Photographs and drawings show rooms, materials, and details. A picture is not a specification, a
+				promise that another home will look the same, or a claim of an exclusive relationship with a supplier.
+			</p>
+			<h2>Using the site</h2>
+			<p>
+				You may read these pages for your own project. Please do not copy the writing, the wordmark, or the
+				photographs for another business. The inquiry form opens your email app. Sending a message does not
+				create a project agreement.
+			</p>
+			<p>
+				Questions about these terms can go to <a href={`mailto:${company.email}`}>{company.email}</a>. The
+				<a href={sitePath('/privacy')}>privacy page</a> explains what happens to a message you send.
+			</p>
+		</article>
+	</main>
+	<InquireSection />
+	<SiteFooter />
+</Base>

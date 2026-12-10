@@ -1,0 +1,210 @@
+---
+import type { RoomGuide } from '../data/investment';
+import type { ServicePhoto } from '../data/work';
+import { sitePath } from '../lib/site-path';
+
+interface Props {
+	room: RoomGuide;
+	pauses: [ServicePhoto, ServicePhoto];
+}
+
+const { room, pauses } = Astro.props;
+const [pauseBefore, pauseMid] = pauses;
+const splitAt = Math.ceil(room.rows.length / 2);
+const openingRows = room.rows.slice(0, splitAt);
+const closingRows = room.rows.slice(splitAt);
+const title =
+	room.id === 'kitchen'
+		? 'Kitchen remodeling, the room you will live in.'
+		: 'Bathroom remodeling, the room you use every morning.';
+---
+
+<header class="edit-intro">
+	<p class="guide-back">
+		<a href={sitePath('/investment-guide')}>Investment Guide</a>
+	</p>
+	<p class="kicker">{room.kicker}</p>
+	<h1 id={`${room.id}-title`}>{title}</h1>
+	<p class="costs-promise">{room.promise}</p>
+	{
+		room.paragraphs.map((paragraph) => (
+			<p>{paragraph}</p>
+		))
+	}
+	<a class="hero-touch" href={sitePath('/inquire')}>
+		<span>Get in touch</span>
+		<span class="hero-touch-arrow" aria-hidden="true"></span>
+	</a>
+</header>
+
+<figure class="edit-wide">
+	<img
+		src={room.image.src}
+		width={room.image.width}
+		height={room.image.height}
+		alt={room.alt}
+		title={room.title}
+		style={`object-position: ${room.focus}`}
+		decoding="async"
+	/>
+</figure>
+
+<section class="edit-range" id="ranges" aria-labelledby={`${room.id}-ranges-title`}>
+	<div class="edit-copy">
+		<h2 id={`${room.id}-ranges-title`} class="costs-subhead">Refined, Signature, and Bespoke</h2>
+	</div>
+	<div class="edit-range-table">
+		<div class="costs-scroll">
+			<table class="costs-table">
+				<caption class="visually-hidden">
+					{room.kicker} planning ranges by size and depth of work
+				</caption>
+				<thead>
+					<tr>
+						<th scope="col">Size</th>
+						<th scope="col">Refined</th>
+						<th scope="col" class="is-usual">
+							Signature
+							<span>Most of our work</span>
+						</th>
+						<th scope="col">Bespoke</th>
+					</tr>
+				</thead>
+				<tbody>
+					{
+						room.bands.map((band) => (
+							<tr>
+								<th scope="row">{band.size}</th>
+								<td data-depth="Refined">{band.refined}</td>
+								<td class="is-usual" data-depth="Signature">
+									{band.signature}
+								</td>
+								<td data-depth="Bespoke">{band.bespoke}</td>
+							</tr>
+						))
+					}
+				</tbody>
+			</table>
+		</div>
+		<p class="costs-note">{room.sizeNote}</p>
+	</div>
+
+	<div class="costs-depths">
+		{
+			room.depths.map((depth) => (
+				<article class:list={['costs-depth', { 'is-usual': depth.usual }]}>
+					<p class="kicker">{depth.usual ? 'Most of our work' : 'Depth of work'}</p>
+					<h3>{depth.name}</h3>
+					<dl>
+						{
+							room.bands.map((band) => (
+								<div>
+									<dt>{band.size}</dt>
+									<dd>{band[depth.key]}</dd>
+								</div>
+							))
+						}
+					</dl>
+					<p>
+						<span>Best for</span>
+						{depth.bestFor}
+					</p>
+					<p>
+						<span>Plumbing &amp; electrical</span>
+						{depth.utilities}
+					</p>
+				</article>
+			))
+		}
+	</div>
+
+	<figure class="edit-pause">
+		<img
+			src={pauseBefore.image.src}
+			width={pauseBefore.image.width}
+			height={pauseBefore.image.height}
+			alt={pauseBefore.alt}
+			title={pauseBefore.title}
+			style={`object-position: ${pauseBefore.focus}`}
+			loading="lazy"
+			decoding="async"
+		/>
+	</figure>
+
+	<div class="costs-compare">
+		<h3 class="costs-subhead">What changes from one level to the next</h3>
+		<p class="costs-note">{room.compareLead}</p>
+		<div class="costs-trio costs-trio-head" aria-hidden="true">
+			<span>Refined</span>
+			<span>Signature</span>
+			<span>Bespoke</span>
+		</div>
+		{
+			openingRows.map((row) => (
+				<div class="costs-compare-row">
+					<h4>{row.title}</h4>
+					<div class="costs-trio">
+						<p>
+							<span class="costs-level">Refined</span>
+							{row.refined}
+						</p>
+						<p>
+							<span class="costs-level">Signature</span>
+							{row.signature}
+						</p>
+						<p>
+							<span class="costs-level">Bespoke</span>
+							{row.bespoke}
+						</p>
+					</div>
+				</div>
+			))
+		}
+	</div>
+
+	<figure class="edit-pause">
+		<img
+			src={pauseMid.image.src}
+			width={pauseMid.image.width}
+			height={pauseMid.image.height}
+			alt={pauseMid.alt}
+			title={pauseMid.title}
+			style={`object-position: ${pauseMid.focus}`}
+			loading="lazy"
+			decoding="async"
+		/>
+	</figure>
+
+	<div class="costs-compare is-continued">
+		<div class="costs-trio costs-trio-head" aria-hidden="true">
+			<span>Refined</span>
+			<span>Signature</span>
+			<span>Bespoke</span>
+		</div>
+		{
+			closingRows.map((row) => (
+				<div class="costs-compare-row">
+					<h4>{row.title}</h4>
+					<div class="costs-trio">
+						<p>
+							<span class="costs-level">Refined</span>
+							{row.refined}
+						</p>
+						<p>
+							<span class="costs-level">Signature</span>
+							{row.signature}
+						</p>
+						<p>
+							<span class="costs-level">Bespoke</span>
+							{row.bespoke}
+						</p>
+					</div>
+				</div>
+			))
+		}
+	</div>
+	<a class="hero-touch" href={sitePath('/inquire')}>
+		<span>Get in touch</span>
+		<span class="hero-touch-arrow" aria-hidden="true"></span>
+	</a>
+</section>

@@ -1,0 +1,342 @@
+---
+import { company } from '../data/home';
+import heroStill from '../assets/images/work/kitchen-oak-island-seen-from-range.webp';
+import kitchenStill from '../assets/images/work/kitchen-oak-island-stools-and-pendants.webp';
+import bathStill from '../assets/images/work/bathroom-oak-vanity-and-freestanding-tub.webp';
+import homeStill from '../assets/images/work/living-room-fireplace-arched-niches.webp';
+
+const scenes = [
+	{
+		id: 'open',
+		image: heroStill,
+		alt: 'A kitchen with a light oak island, a stone top, three stools, white pendants, and a range hood.',
+		shown: true,
+	},
+	{
+		id: 'kitchen',
+		image: kitchenStill,
+		alt: 'A kitchen island in light oak, with a stone top, stools, and brass pendants.',
+		shown: false,
+	},
+	{
+		id: 'bath',
+		image: bathStill,
+		alt: 'A bathroom with an oak vanity, a freestanding tub, and a glass shower.',
+		shown: false,
+	},
+	{
+		id: 'home',
+		image: homeStill,
+		alt: 'A living room with a tall ceiling, a fireplace, and arched niches.',
+		shown: false,
+	},
+];
+
+const kinds = [
+	{ label: 'Kitchen', value: 'Kitchen Design & Remodel', scene: 'kitchen' },
+	{ label: 'Bathroom', value: 'Bathroom Design & Remodel', scene: 'bath' },
+	{ label: 'Whole home', value: 'Whole-Home Design & Remodel', scene: 'home' },
+	{ label: 'Not sure yet', value: 'Not sure yet', scene: 'open' },
+];
+
+const timings = ['This season', 'In the next few months', 'Next year', 'Still deciding'];
+---
+
+<main id="content" class="talk">
+	<div class="talk-stage">
+		{
+			scenes.map((scene) => (
+				<img
+					class:list={['talk-photo', scene.shown && 'is-shown']}
+					data-scene-img={scene.id}
+					src={scene.image.src}
+					width={scene.image.width}
+					height={scene.image.height}
+					alt={scene.alt}
+					aria-hidden={scene.shown ? 'false' : 'true'}
+					decoding="async"
+					fetchpriority={scene.shown ? 'high' : 'low'}
+				/>
+			))
+		}
+	</div>
+	<div class="talk-sheet">
+		<div class="talk-inner">
+			<div class="talk-copy">
+				<div class="talk-kicker">
+					<p class="eyebrow">Inquire</p>
+					<button class="talk-back" type="button" hidden>Back</button>
+					<p class="talk-count"><span data-talk-count>01</span> / 05</p>
+				</div>
+				<h1 id="talk-title">
+					<span>Begin the</span>
+					<span>conversation.</span>
+				</h1>
+				<p>Tell us about your home, your timing and what you love about it.</p>
+				<p class="talk-quiet">The first meeting is a complimentary consultation.</p>
+				<p class="talk-foot">
+					Or write directly to <a href={`mailto:${company.email}`}>{company.email}</a>.
+				</p>
+			</div>
+			<div
+				class="talk-progress"
+				role="progressbar"
+				aria-valuemin="1"
+				aria-valuemax="5"
+				aria-valuenow="1"
+				aria-label="Question 1 of 5"
+			>
+				<span data-talk-bar></span>
+			</div>
+			<form class="talk-form" novalidate data-email={company.email} aria-labelledby="talk-title">
+				<input type="hidden" name="kind" value="" />
+				<input type="hidden" name="timing" value="" />
+				<div class="talk-step" data-step="kind">
+					<p class="talk-q" id="talk-q-kind" tabindex="-1">What are we beginning?</p>
+					<div class="talk-choices" role="group" aria-labelledby="talk-q-kind">
+						{
+							kinds.map((kind) => (
+								<button
+									class="talk-choice"
+									type="button"
+									data-field="kind"
+									data-value={kind.value}
+									data-scene={kind.scene}
+									aria-pressed="false"
+								>
+									<span>{kind.label}</span>
+									<span class="talk-choice-arrow" aria-hidden="true"></span>
+								</button>
+							))
+						}
+					</div>
+				</div>
+				<div class="talk-step" data-step="place" hidden>
+					<label class="talk-q" id="talk-q-place" for="talk-place" tabindex="-1">Where is the house?</label>
+					<p class="talk-hint" id="talk-place-hint">A city or neighborhood is enough.</p>
+					<input
+						id="talk-place"
+						name="place"
+						type="text"
+						required
+						maxlength="120"
+						autocomplete="address-level2"
+						aria-describedby="talk-place-hint"
+						enterkeyhint="next"
+					/>
+					<button class="hero-touch talk-next" type="button">
+						<span>Continue</span>
+						<span class="hero-touch-arrow" aria-hidden="true"></span>
+					</button>
+				</div>
+				<div class="talk-step" data-step="timing" hidden>
+					<p class="talk-q" id="talk-q-timing" tabindex="-1">When are you hoping to begin?</p>
+					<div class="talk-choices" role="group" aria-labelledby="talk-q-timing">
+						{
+							timings.map((timing) => (
+								<button class="talk-choice" type="button" data-field="timing" data-value={timing} aria-pressed="false">
+									<span>{timing}</span>
+									<span class="talk-choice-arrow" aria-hidden="true"></span>
+								</button>
+							))
+						}
+					</div>
+				</div>
+				<div class="talk-step" data-step="message" hidden>
+					<label class="talk-q" id="talk-q-message" for="talk-message" tabindex="-1">
+						What should we know about the house?
+					</label>
+					<p class="talk-hint" id="talk-message-hint">The rooms, how you live in them, and what you hope to keep.</p>
+					<textarea
+						id="talk-message"
+						name="message"
+						required
+						maxlength="2000"
+						aria-describedby="talk-message-hint"
+					></textarea>
+					<button class="hero-touch talk-next" type="button">
+						<span>Continue</span>
+						<span class="hero-touch-arrow" aria-hidden="true"></span>
+					</button>
+				</div>
+				<div class="talk-step" data-step="reply" hidden>
+					<label class="talk-q" id="talk-q-reply" tabindex="-1" aria-describedby="talk-summary">How should we reply?</label>
+					<p class="talk-so-far" id="talk-summary" data-talk-summary></p>
+					<div class="field">
+						<label for="talk-name">Name</label>
+						<input id="talk-name" name="name" type="text" autocomplete="name" required maxlength="80" enterkeyhint="next" />
+					</div>
+					<div class="talk-pair">
+						<div class="field">
+							<label for="talk-phone">Phone</label>
+							<input id="talk-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" enterkeyhint="next" />
+						</div>
+						<div class="field">
+							<label for="talk-email">Email</label>
+							<input
+								id="talk-email"
+								name="email"
+								type="email"
+								autocomplete="email"
+								required
+								maxlength="120"
+								enterkeyhint="send"
+							/>
+						</div>
+					</div>
+					<button class="hero-touch talk-next" type="submit">
+						<span>Send request</span>
+						<span class="hero-touch-arrow" aria-hidden="true"></span>
+					</button>
+				</div>
+				<p class="talk-note" id="talk-note" role="status">This opens your email app with the message filled in.</p>
+			</form>
+		</div>
+	</div>
+</main>
+
+<script>
+	const root = document.querySelector<HTMLElement>('.talk');
+	const form = root?.querySelector<HTMLFormElement>('.talk-form');
+
+	if (root && form) {
+		const steps = [...form.querySelectorAll<HTMLElement>('.talk-step')];
+		const count = root.querySelector<HTMLElement>('[data-talk-count]');
+		const back = root.querySelector<HTMLButtonElement>('.talk-back');
+		const note = root.querySelector<HTMLElement>('.talk-note');
+		const bar = root.querySelector<HTMLElement>('[data-talk-bar]');
+		const progress = root.querySelector<HTMLElement>('.talk-progress');
+		const photos = [...root.querySelectorAll<HTMLImageElement>('[data-scene-img]')];
+		const noteReady = 'This opens your email app with the message filled in.';
+		let index = 0;
+
+		const kindLine: Record<string, string> = {
+			'Kitchen Design & Remodel': 'A kitchen',
+			'Bathroom Design & Remodel': 'A bathroom',
+			'Whole-Home Design & Remodel': 'The whole home',
+			'Not sure yet': 'A project you are still shaping',
+		};
+		const timingLine: Record<string, string> = {
+			'This season': 'this season',
+			'In the next few months': 'in the next few months',
+			'Next year': 'next year',
+			'Still deciding': 'when the timing feels right',
+		};
+
+		function sceneFor(name: string) {
+			photos.forEach((photo) => {
+				const on = photo.dataset.sceneImg === name;
+				photo.classList.toggle('is-shown', on);
+				photo.setAttribute('aria-hidden', on ? 'false' : 'true');
+			});
+		}
+
+		function summary() {
+			const data = new FormData(form);
+			const kind = kindLine[String(data.get('kind') ?? '')] ?? 'A project';
+			const place = String(data.get('place') ?? '').trim();
+			const timing = timingLine[String(data.get('timing') ?? '')] ?? 'when you are ready';
+			const where = place ? ` in ${place}` : '';
+			return `${kind}${where}, beginning ${timing}.`;
+		}
+
+		function show(next: number) {
+			steps[index].hidden = true;
+			index = next;
+			const step = steps[index];
+			step.hidden = false;
+			if (count) count.textContent = String(index + 1).padStart(2, '0');
+			if (back) back.hidden = index === 0;
+			if (bar) bar.style.width = `${((index + 1) / steps.length) * 100}%`;
+			if (progress) {
+				progress.setAttribute('aria-valuenow', String(index + 1));
+				progress.setAttribute('aria-label', `Question ${index + 1} of ${steps.length}`);
+			}
+			const summaryLine = step.querySelector<HTMLElement>('[data-talk-summary]');
+			if (summaryLine) summaryLine.textContent = summary();
+			if (note) note.textContent = noteReady;
+			step.querySelector<HTMLElement>('.talk-q')?.focus({ preventScroll: true });
+		}
+
+		function ready(step: HTMLElement) {
+			const fields = [...step.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')];
+			let first: HTMLInputElement | HTMLTextAreaElement | null = null;
+			fields.forEach((field) => {
+				const value = field.value.trim();
+				field.value = value;
+				field.removeAttribute('aria-invalid');
+				const missing = field.required && (value.length === 0 || !field.checkValidity());
+				if (missing) {
+					field.setAttribute('aria-invalid', 'true');
+					if (!first) first = field;
+				}
+			});
+			if (first) {
+				if (note) note.textContent = 'Please complete this question.';
+				first.focus();
+				return false;
+			}
+			if (note) note.textContent = noteReady;
+			return true;
+		}
+
+		root.addEventListener('click', (event) => {
+			const target = event.target;
+			if (!(target instanceof Element)) return;
+			const choice = target.closest<HTMLButtonElement>('.talk-choice');
+			if (choice) {
+				const fieldName = choice.dataset.field ?? '';
+				const hidden = form.querySelector<HTMLInputElement>(`input[name="${fieldName}"]`);
+				if (hidden) hidden.value = choice.dataset.value ?? '';
+				choice.parentElement?.querySelectorAll<HTMLButtonElement>('.talk-choice').forEach((button) => {
+					button.setAttribute('aria-pressed', button === choice ? 'true' : 'false');
+				});
+				if (choice.dataset.scene) sceneFor(choice.dataset.scene);
+				show(index + 1);
+				return;
+			}
+			if (target.closest('.talk-back')) {
+				if (index > 0) show(index - 1);
+				return;
+			}
+			const next = target.closest<HTMLButtonElement>('.talk-next');
+			if (next && next.type === 'button') {
+				if (ready(steps[index])) show(index + 1);
+			}
+		});
+
+		form.addEventListener('keydown', (event) => {
+			if (event.key !== 'Enter') return;
+			if (event.target instanceof HTMLTextAreaElement) return;
+			if (event.target instanceof HTMLButtonElement) return;
+			if (index === steps.length - 1) return;
+			event.preventDefault();
+			if (ready(steps[index])) show(index + 1);
+		});
+
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+			if (!ready(steps[index])) return;
+			const data = new FormData(form);
+			const kind = String(data.get('kind') ?? '').trim();
+			const place = String(data.get('place') ?? '').trim();
+			const timing = String(data.get('timing') ?? '').trim();
+			const message = String(data.get('message') ?? '').trim();
+			if (!kind || !place || !timing || !message) {
+				const missing = !kind ? 0 : !place ? 1 : !timing ? 2 : 3;
+				show(missing);
+				if (note) note.textContent = 'Please complete this question.';
+				return;
+			}
+			const name = String(data.get('name') ?? '').trim();
+			const from = String(data.get('email') ?? '').trim();
+			const phone = String(data.get('phone') ?? '').trim();
+			const email = form.dataset.email ?? '';
+			const lines = [`Name: ${name}`, `Email: ${from}`];
+			if (phone) lines.push(`Phone: ${phone}`);
+			lines.push(`Project: ${kind}`, `Where: ${place}`, `Timing: ${timing}`, '', message);
+			if (note) note.textContent = 'Opening your email app…';
+			window.location.href = `mailto:${email}?subject=${encodeURIComponent(`Inquiry from ${name}`)}&body=${encodeURIComponent(lines.join('\n'))}`;
+		});
+	}
+</script>

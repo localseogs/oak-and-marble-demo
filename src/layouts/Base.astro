@@ -1,11 +1,14 @@
 ---
 import '../styles/brand.css';
 import '../styles/global.css';
+import '../styles/a11y.css';
+import AccessibilityWidget from '../components/AccessibilityWidget.astro';
 import '@fontsource/montserrat/latin-400.css';
 import '@fontsource/montserrat/latin-400-italic.css';
 import '@fontsource/montserrat/latin-500.css';
 import wordmarkChestnut from '../assets/brand/wordmark-chestnut.png';
-import { publicPath } from '../lib/site-path';
+import { company, serviceAreas } from '../data/home';
+import { publicPath, sitePath } from '../lib/site-path';
 
 interface Props {
 	title: string;
@@ -13,6 +16,23 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+const origin = Astro.site ?? new URL('https://localseogs.github.io');
+const canonical = new URL(Astro.url.pathname, origin);
+const businessUrl = new URL(sitePath('/'), origin);
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@type': 'HomeAndConstructionBusiness',
+	'@id': new URL('#business', businessUrl).href,
+	name: company.name,
+	slogan: company.mark,
+	description: `Kitchen remodeling, bathroom remodeling, and whole-home remodeling in ${company.serviceArea}.`,
+	url: businessUrl.href,
+	email: company.email,
+	areaServed: serviceAreas.map((area) => ({
+		'@type': 'City',
+		name: area.name,
+	})),
+};
 ---
 
 <!doctype html>
@@ -21,7 +41,17 @@ const { title, description } = Astro.props;
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content={description} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonical.href} />
+		<meta property="og:site_name" content={company.name} />
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<link rel="canonical" href={canonical.href} />
 		<meta name="theme-color" content="#F7F4ED" />
+		<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 		<meta name="generator" content={Astro.generator} />
 		<link rel="icon" type="image/png" href={publicPath('favicon.png')} />
 		<title>{title}</title>
@@ -47,8 +77,32 @@ const { title, description } = Astro.props;
 				}
 
 				document.documentElement.classList.add('is-loading');
-				if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-					document.documentElement.classList.add('motion');
+				var a11y = {};
+				try {
+					a11y = JSON.parse(localStorage.getItem('oak-a11y') || '{}') || {};
+				} catch (e) {
+					a11y = {};
+				}
+				if (!a11y || typeof a11y !== 'object') a11y = {};
+				var root = document.documentElement;
+				var textStep = Number(a11y.text);
+				if (textStep >= -2 && textStep <= 5 && textStep !== 0) {
+					root.setAttribute('data-a11y-text', String(textStep));
+				}
+				if (textStep > 0 || a11y.spacing) root.classList.add('a11y-reflow');
+				if (a11y.contrast === 'high' || a11y.contrast === 'dark') {
+					root.setAttribute('data-a11y-contrast', a11y.contrast);
+				}
+				if (a11y.links) root.setAttribute('data-a11y-links', '');
+				if (a11y.font) root.setAttribute('data-a11y-font', '');
+				if (a11y.spacing) root.setAttribute('data-a11y-spacing', '');
+				if (a11y.focus) root.setAttribute('data-a11y-focus', '');
+				if (a11y.guide) root.setAttribute('data-a11y-guide', '');
+				if (a11y.hidden) root.setAttribute('data-a11y-widget', 'hidden');
+				if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || a11y.motion === 'reduce') {
+					root.setAttribute('data-a11y-motion', 'reduce');
+				} else {
+					root.classList.add('motion');
 				}
 
 				var blockScroll = function (event) {
@@ -115,7 +169,7 @@ const { title, description } = Astro.props;
 					window.dispatchEvent(new Event('oak-loader-done'));
 					return;
 				}
-				var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				var reduce = document.documentElement.getAttribute('data-a11y-motion') === 'reduce';
 				var duration = reduce ? 300 : 2800;
 				var hold = reduce ? 0 : 900;
 				var start = performance.now();
@@ -174,6 +228,7 @@ const { title, description } = Astro.props;
 			})();
 		</script>
 		<slot />
+		<AccessibilityWidget />
 		<script is:inline>
 			(function () {
 				if (!document.documentElement.classList.contains('motion')) return;

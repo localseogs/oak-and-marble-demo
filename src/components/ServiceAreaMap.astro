@@ -1,0 +1,175 @@
+---
+import '@fontsource/open-sans/latin-600.css';
+import { serviceAreas } from '../data/areas';
+import { mapCities } from '../data/service-map';
+import { sitePath } from '../lib/site-path';
+
+const styleUrl = 'https://api.maptiler.com/maps/01a25861-1519-7a52-a277-0fad880e3879/style.json';
+
+/** Cities with a page. A coordinate without a matching page is left off the map. */
+const places = serviceAreas.flatMap((area) => {
+	const city = mapCities[area.slug];
+	if (!city) return [];
+	return [
+		{
+			name: area.name,
+			slug: area.slug,
+			lat: city.lat,
+			lng: city.lng,
+			label: city.label === true,
+			href: sitePath(`/areas/${area.slug}`),
+			primary: area.slug === 'colleyville',
+		},
+	];
+});
+
+const colleyville = places.find((place) => place.primary);
+const center = colleyville ?? { lng: -97.155012, lat: 32.8809603 };
+---
+
+<div class="service-map-scroll">
+	<div
+		class="service-map"
+		data-service-map
+		data-style={styleUrl}
+		data-center={`${center.lng},${center.lat}`}
+		data-places={JSON.stringify(places)}
+		role="region"
+		aria-label="Map of the communities where Oak & Marble works. Each name opens that community."
+	>
+	</div>
+</div>
+
+<script>
+	import { LngLatBounds, Map, Marker, setWorkerUrl } from 'maplibre-gl';
+	import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+	import 'maplibre-gl/dist/maplibre-gl.css';
+
+	setWorkerUrl(maplibreWorkerUrl);
+
+	const apiKey = import.meta.env.PUBLIC_MAPTILER_API_KEY;
+
+	interface Place {
+		name: string;
+		slug: string;
+		lat: number;
+		lng: number;
+		label: boolean;
+		href: string;
+		primary: boolean;
+	}
+
+	const root = document.querySelector('[data-service-map]');
+
+	if (root instanceof HTMLElement && !root.dataset.ready && apiKey) {
+		root.dataset.ready = 'true';
+		const places = JSON.parse(root.dataset.places || '[]') as Place[];
+		const [lng, lat] = (root.dataset.center || '-97.155012,32.8809603').split(',').map(Number);
+		const origin = places.find((place) => place.primary) ?? { lng, lat };
+		const styleUrl = `${root.dataset.style}?key=${encodeURIComponent(apiKey)}`;
+
+		void loadMap(styleUrl);
+
+		async function loadMap(styleUrl: string) {
+			const response = await fetch(styleUrl, { cache: 'no-store' });
+			const style = response.ok ? await response.json() : styleUrl;
+
+			const map = new Map({
+				container: root as HTMLElement,
+				style,
+				center: [origin.lng, origin.lat],
+				zoom: 10,
+				attributionControl: true,
+				cooperativeGestures: true,
+			});
+
+			for (const place of places) {
+				if (!place.href) continue;
+				const link = document.createElement('a');
+				link.className = place.primary ? 'service-map-city is-primary' : 'service-map-city';
+				link.href = place.href;
+				link.setAttribute('aria-label', place.name);
+
+				const dot = document.createElement('span');
+				dot.className = 'service-map-city-dot';
+				dot.setAttribute('aria-hidden', 'true');
+
+				link.append(dot);
+				new Marker({ element: link, anchor: 'center' }).setLngLat([place.lng, place.lat]).addTo(map);
+
+				if (place.label) {
+					const name = document.createElement('span');
+					name.className = place.slug === 'plano-parkway' ? 'service-map-city-name is-beside' : 'service-map-city-name';
+					name.textContent = place.name;
+					name.setAttribute('aria-hidden', 'true');
+					link.append(name);
+				}
+			}
+
+			function framedBounds() {
+				const bounds = new LngLatBounds();
+				for (const place of places) bounds.extend([place.lng, place.lat]);
+				return bounds;
+			}
+
+			function showServiceNames() {
+				const served = places.map((place) => place.name);
+				const named = ['in', ['coalesce', ['get', 'name:en'], ['get', 'name'], ''], ['literal', served]];
+				const filters: Record<string, unknown[]> = {
+					'City labels': [
+						'all',
+						['==', ['get', 'class'], 'city'],
+						['match', ['coalesce', ['get', 'capital'], 0], [1, 2], false, true],
+						named,
+					],
+					'Capital city labels': [
+						'all',
+						['==', ['get', 'class'], 'city'],
+						['match', ['coalesce', ['get', 'capital'], 0], [1, 2], true, false],
+						named,
+					],
+					'Town labels': ['all', ['==', ['get', 'class'], 'town'], named],
+					'Village labels': ['all', ['==', ['get', 'class'], 'village'], named],
+					'Other labels': [
+						'all',
+						['in', ['get', 'class'], ['literal', ['hamlet', 'island', 'islet', 'neighbourhood', 'suburb']]],
+						named,
+					],
+				};
+				for (const [id, filter] of Object.entries(filters)) {
+					if (map.getLayer(id)) map.setFilter(id, filter);
+				}
+				if (map.getLayer('Town labels')) {
+					map.setLayoutProperty('Town labels', 'text-padding', 0);
+					map.setLayoutProperty('Town labels', 'text-allow-overlap', true);
+					map.setLayoutProperty('Town labels', 'text-ignore-placement', true);
+				}
+			}
+
+			function fit() {
+				const narrow = root instanceof HTMLElement && root.clientWidth < 700;
+				map.fitBounds(framedBounds(), {
+					padding: narrow
+						? { top: 44, bottom: 24, left: 28, right: 36 }
+						: { top: 48, bottom: 28, left: 56, right: 64 },
+					duration: 0,
+					maxZoom: 12.4,
+				});
+			}
+
+			let loaded = false;
+			fit();
+			loaded = true;
+			map.on('load', () => {
+				showServiceNames();
+				fit();
+			});
+
+			const observer = new ResizeObserver(() => {
+				map.resize();
+				if (loaded) fit();
+			});
+			observer.observe(root as HTMLElement);
+		}
+	}
+</script>

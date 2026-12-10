@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import InquiryTalk from '../components/InquiryTalk.astro';
+import { company } from '../data/home';
+
+const description =
+	'Inquire about a kitchen, bathroom, or whole-home remodel in Colleyville, Southlake, and Dallas–Fort Worth. The consultation is complimentary.';
+---
+
+<Base title={`Inquire — ${company.name}`} description={description}>
+	<SiteHeader current="inquire" />
+	<InquiryTalk />
+	<SiteFooter />
+</Base>

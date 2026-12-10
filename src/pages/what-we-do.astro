@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import whereWeWorkMap from '../assets/images/dallas-fort-worth-service-area-map.webp';
+import { company, services } from '../data/home';
+import InquireSection from '../components/InquireSection.astro';
+import { sitePath } from '../lib/site-path';
+
+const description =
+	'Kitchen remodeling is the primary work, with baths and whole homes in Dallas–Fort Worth. See the scope, then inquire for a complimentary consultation.';
+
+const tiles = [
+	...services.map((service) => ({
+		href: service.href,
+		title: service.title,
+		alt: service.alt,
+		image: service.image,
+		focus: service.focus,
+	})),
+	{
+		href: '/areas',
+		title: 'Where We Work',
+		alt: 'A map of Dallas–Fort Worth with markers for the communities Oak & Marble serves.',
+		image: whereWeWorkMap,
+		focus: 'center',
+		map: true,
+	},
+];
+---
+
+<Base title={`What We Do — ${company.name}`} description={description}>
+	<SiteHeader current="what-we-do" />
+	<main id="content" class="service-page">
+		<h1>What we do</h1>
+		<div class="service-board">
+		{
+			tiles.map((tile, index) => (
+				<a class:list={['service-tile', index % 2 === 1 && 'is-end', 'map' in tile && 'is-map']} href={sitePath(tile.href)}>
+					<span class="service-tile-media">
+						<img
+							src={tile.image.src}
+							width={tile.image.width}
+							height={tile.image.height}
+							alt={tile.alt}
+							title={tile.title}
+							style={`object-position: ${tile.focus}`}
+							decoding="async"
+						/>
+					</span>
+					<h2 class="service-tile-title">{tile.title}</h2>
+				</a>
+			))
+		}
+		</div>
+	</main>
+	<InquireSection />
+	<SiteFooter />
+</Base>

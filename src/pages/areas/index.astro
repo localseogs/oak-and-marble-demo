@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import ServiceAreaMap from '../../components/ServiceAreaMap.astro';
+import { serviceAreas } from '../../data/areas';
+import { company } from '../../data/home';
+import InquireSection from '../../components/InquireSection.astro';
+import { sitePath } from '../../lib/site-path';
+
+const description = `Kitchen remodeling in Dallas, Plano, Frisco, Colleyville, Southlake, and the other communities we serve. Inquire for a complimentary consultation.`;
+---
+
+<Base title={`Where We Work — ${company.name}`} description={description}>
+	<SiteHeader />
+	<main id="content" class="areas-page">
+		<h1>Where we work</h1>
+		<ServiceAreaMap />
+		<div class="areas-copy">
+			<p>
+				Kitchens, bathrooms, and whole homes for homeowners in {company.serviceArea}. Kitchen remodeling is the primary work.
+			</p>
+			<p>
+				The same studio works in each community on the map, from the first drawing through the walkthrough. The consultation is complimentary. A two-year warranty covers labor and materials, subject to the project warranty terms.
+			</p>
+			<h2>The communities we serve.</h2>
+			<ul class="area-list">
+				{
+					serviceAreas.map((place) => (
+						<li>
+							<a href={sitePath(`/areas/${place.slug}`)}>{place.name}</a>
+						</li>
+					))
+				}
+			</ul>
+			<a class="hero-touch leaf-link" href={sitePath('/inquire')}>
+				<span>Inquire</span>
+				<span class="hero-touch-arrow" aria-hidden="true"></span>
+			</a>
+		</div>
+	</main>
+	<InquireSection />
+	<SiteFooter />
+</Base>

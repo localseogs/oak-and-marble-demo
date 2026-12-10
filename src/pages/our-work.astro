@@ -1,0 +1,360 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { company, portfolio } from '../data/home';
+import { workPhotos, type WorkCategory } from '../data/work';
+import InquireSection from '../components/InquireSection.astro';
+
+const description =
+	'Recent kitchen remodeling, baths, and whole homes in Dallas–Fort Worth. Look through the rooms, then inquire about a project of your own.';
+
+const filters: { id: 'all' | WorkCategory; label: string }[] = [
+	{ id: 'all', label: 'All' },
+	{ id: 'kitchen', label: 'Kitchen' },
+	{ id: 'living-room', label: 'Living room' },
+	{ id: 'home-office', label: 'Home office' },
+	{ id: 'bathroom', label: 'Bathroom' },
+	{ id: 'outdoor-living', label: 'Outdoor living' },
+	{ id: 'whole-home', label: 'Whole home' },
+];
+
+function categoryFor(title: string, room: string): WorkCategory {
+	if (room.startsWith('Kitchen')) return 'kitchen';
+	if (room.startsWith('Bathroom')) return 'bathroom';
+	if (title === 'The living room') return 'living-room';
+	if (title === 'The office') return 'home-office';
+	if (title === 'Beside the pool') return 'outdoor-living';
+	return 'whole-home';
+}
+
+const earlier = portfolio.flatMap((project) =>
+	project.photos.map((photo) => ({
+		image: photo.image,
+		alt: photo.alt,
+		title: photo.caption,
+		category: categoryFor(project.title, project.room),
+	})),
+);
+
+const grouped: Record<WorkCategory, typeof earlier> = {
+	kitchen: [],
+	bathroom: [],
+	'living-room': [],
+	'home-office': [],
+	'outdoor-living': [],
+	'whole-home': [],
+};
+
+for (const photo of [...earlier, ...workPhotos]) {
+	grouped[photo.category].push(photo);
+}
+
+const photos: { image: ImageMetadata; alt: string; title: string; category: WorkCategory }[] = [];
+const longest = Math.max(...filters.slice(1).map((filter) => grouped[filter.id as WorkCategory].length));
+for (let index = 0; index < longest; index++) {
+	for (const filter of filters.slice(1)) {
+		const photo = grouped[filter.id as WorkCategory][index];
+		if (photo) photos.push(photo);
+	}
+}
+
+const counts = {
+	all: photos.length,
+	kitchen: grouped.kitchen.length,
+	bathroom: grouped.bathroom.length,
+	'living-room': grouped['living-room'].length,
+	'home-office': grouped['home-office'].length,
+	'outdoor-living': grouped['outdoor-living'].length,
+	'whole-home': grouped['whole-home'].length,
+};
+
+const first = photos[0];
+---
+
+<Base title={`Our Work — ${company.name}`} description={description}>
+	<SiteHeader current="our-work" />
+	<main id="content" class="work-page">
+		<section class="work-screen" aria-label="Gallery">
+		<div class="work-stage">
+			<h1 class="work-title kicker">Our Work</h1>
+			<div class="work-filters" role="toolbar" aria-label="Filter by space">
+			<p class="work-filters-label">By Space</p>
+			{
+				filters.map((filter) => (
+					<button
+						type="button"
+						data-work-filter={filter.id}
+						aria-pressed={filter.id === 'all' ? 'true' : 'false'}
+					>
+						{filter.label}
+						<span>{counts[filter.id]}</span>
+					</button>
+				))
+			}
+			</div>
+			<p class="work-aside">Thoughtfully designed.</p>
+			<figure class="work-frame">
+				<div class="work-photo">
+					<img
+						data-work-photo
+						src={first.image.src}
+						width={first.image.width}
+						height={first.image.height}
+						alt={first.alt}
+						title={first.title}
+					/>
+				</div>
+			</figure>
+			<p class="work-aside work-aside-end">Beautifully remodeled.</p>
+			<p class="work-caption" data-work-caption>{first.alt}</p>
+			<div class="work-index" role="group" aria-label="Photographs">
+					{
+						photos.map((photo, index) => (
+							<button
+								type="button"
+								data-work-index
+								data-category={photo.category}
+								data-src={photo.image.src}
+								data-alt={photo.alt}
+								data-title={photo.title}
+								data-width={photo.image.width}
+								data-height={photo.image.height}
+								aria-current={index === 0 ? 'true' : undefined}
+								aria-label={`Photograph ${index + 1}`}
+							>
+								{index + 1}
+							</button>
+						))
+					}
+				</div>
+			<div class="work-pager">
+				<button type="button" data-work-prev>
+					<span aria-hidden="true">←</span> Prev
+				</button>
+				<button type="button" data-work-next>
+					Next <span aria-hidden="true">→</span>
+				</button>
+			</div>
+		</div>
+		<p class="visually-hidden" data-work-status aria-live="polite"></p>
+		</section>
+	</main>
+	<InquireSection />
+	<SiteFooter />
+</Base>
+
+<script>
+	const labels = {
+		kitchen: 'kitchens',
+		bathroom: 'bathrooms',
+		'living-room': 'living rooms',
+		'home-office': 'home offices',
+		'outdoor-living': 'outdoor living',
+		'whole-home': 'whole homes',
+	};
+
+	const filters = [...document.querySelectorAll<HTMLButtonElement>('[data-work-filter]')];
+	const items = [...document.querySelectorAll<HTMLButtonElement>('[data-work-index]')];
+	const photo = document.querySelector<HTMLImageElement>('[data-work-photo]');
+	const caption = document.querySelector<HTMLElement>('[data-work-caption]');
+	const status = document.querySelector<HTMLElement>('[data-work-status]');
+	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	const visibleItems = () => items.filter((item) => !item.hidden);
+
+	let cursor = 0;
+
+	const show = (index: number, announce: boolean) => {
+		const visible = visibleItems();
+		if (!visible.length || !photo || !caption) return;
+		const next = (index + visible.length) % visible.length;
+		const item = visible[next];
+		const src = item.dataset.src ?? '';
+		const alt = item.dataset.alt ?? '';
+		const imageTitle = item.dataset.title ?? '';
+		cursor = next;
+
+		const paint = () => {
+			photo.style.opacity = '1';
+		};
+
+		if (!reduceMotion && photo.getAttribute('src') !== src) {
+			photo.style.opacity = '0';
+			photo.addEventListener('load', paint, { once: true });
+		}
+
+		photo.src = src;
+		photo.alt = alt;
+		photo.title = imageTitle;
+		photo.width = Number(item.dataset.width);
+		photo.height = Number(item.dataset.height);
+		caption.textContent = alt;
+		if (photo.complete) {
+			paint();
+			fitPhoto();
+		} else {
+			photo.addEventListener(
+				'load',
+				() => {
+					paint();
+					fitPhoto();
+				},
+				{ once: true },
+			);
+		}
+
+		items.forEach((button) => button.removeAttribute('aria-current'));
+		item.setAttribute('aria-current', 'true');
+
+		const ahead = visible[(next + 1) % visible.length];
+		if (ahead?.dataset.src) {
+			const preload = new Image();
+			preload.src = ahead.dataset.src;
+		}
+
+		if (announce && status) {
+			status.textContent = `Photograph ${next + 1} of ${visible.length}. ${alt}`;
+		}
+	};
+
+	const applyFilter = (filter: string) => {
+		let count = 0;
+		items.forEach((item) => {
+			const showItem = filter === 'all' || item.dataset.category === filter;
+			item.hidden = !showItem;
+			if (!showItem) return;
+			count += 1;
+			item.textContent = String(count);
+			item.setAttribute('aria-label', `Photograph ${count}`);
+		});
+		filters.forEach((button) => {
+			button.setAttribute('aria-pressed', button.dataset.workFilter === filter ? 'true' : 'false');
+		});
+		show(0, false);
+		if (status) {
+			const name = labels[filter as keyof typeof labels];
+			status.textContent = filter === 'all' ? `Showing ${count} rooms.` : `Showing ${count} ${name}.`;
+		}
+	};
+
+	filters.forEach((button) => {
+		button.addEventListener('click', () => applyFilter(button.dataset.workFilter ?? 'all'));
+	});
+
+	items.forEach((item) => {
+		item.addEventListener('click', () => {
+			const index = visibleItems().indexOf(item);
+			if (index >= 0) show(index, true);
+		});
+	});
+
+	document.querySelector('[data-work-prev]')?.addEventListener('click', () => show(cursor - 1, true));
+	document.querySelector('[data-work-next]')?.addEventListener('click', () => show(cursor + 1, true));
+
+	const layoutWindow = () => {
+		const visible = visibleItems();
+		const index = document.querySelector<HTMLElement>('.work-index');
+		if (!visible.length || !index) return;
+		const probe = visible.find((item) => !item.classList.contains('is-offstage')) ?? visible[0];
+		probe.classList.remove('is-offstage');
+		const gap = Number.parseFloat(getComputedStyle(index).columnGap) || 0;
+		const slot = probe.offsetWidth + gap;
+		const size = Math.max(1, Math.floor((index.clientWidth + gap) / Math.max(slot, 1)));
+		const start = Math.floor(cursor / size) * size;
+		visible.forEach((item, position) => {
+			item.classList.toggle('is-offstage', position < start || position >= start + size);
+		});
+		index.classList.add('is-windowed');
+	};
+
+	document.addEventListener('keydown', (event) => {
+		if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+		const target = event.target;
+		if (target instanceof HTMLElement && target.closest('input, textarea, select')) return;
+		event.preventDefault();
+		show(event.key === 'ArrowLeft' ? cursor - 1 : cursor + 1, true);
+	});
+
+	const stage = document.querySelector<HTMLElement>('.work-stage');
+	let swipeStartX = 0;
+	let swipeStartY = 0;
+	let swipeArmed = false;
+
+	stage?.addEventListener(
+		'touchstart',
+		(event) => {
+			if (event.touches.length !== 1) return;
+			swipeStartX = event.touches[0].clientX;
+			swipeStartY = event.touches[0].clientY;
+			swipeArmed = true;
+		},
+		{ passive: true },
+	);
+
+	stage?.addEventListener(
+		'touchend',
+		(event) => {
+			if (!swipeArmed) return;
+			swipeArmed = false;
+			const touch = event.changedTouches[0];
+			const dx = touch.clientX - swipeStartX;
+			const dy = touch.clientY - swipeStartY;
+			if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+			show(dx < 0 ? cursor + 1 : cursor - 1, true);
+		},
+		{ passive: true },
+	);
+
+	stage?.addEventListener('touchcancel', () => {
+		swipeArmed = false;
+	});
+
+	let fitTries = 0;
+
+	const fitPhoto = () => {
+		const frame = document.querySelector<HTMLElement>('.work-frame');
+		const box = document.querySelector<HTMLElement>('.work-photo');
+		const index = document.querySelector<HTMLElement>('.work-index');
+		const stageEl = document.querySelector<HTMLElement>('.work-stage');
+		const caption = document.querySelector<HTMLElement>('[data-work-caption]');
+		if (!photo || !frame || !box || !index || !stageEl) return;
+		if (stageEl.clientHeight < 8) {
+			if (fitTries < 8) {
+				fitTries += 1;
+				requestAnimationFrame(() => fitPhoto());
+			}
+			return;
+		}
+		fitTries = 0;
+		const isWide = window.innerWidth >= 900;
+		const pager = document.querySelector<HTMLElement>('.work-pager');
+		const block = (el: HTMLElement | null) => {
+			if (!el) return 0;
+			const styles = getComputedStyle(el);
+			return el.offsetHeight + (parseFloat(styles.marginTop) || 0) + (parseFloat(styles.marginBottom) || 0);
+		};
+		let chrome = block(document.querySelector('.work-title')) + block(document.querySelector('.work-filters')) + block(caption) + block(index) + block(pager);
+		if (!isWide) {
+			chrome += block(document.querySelector('.work-aside')) + block(document.querySelector('.work-aside-end'));
+		}
+		const available = Math.max(120, stageEl.clientHeight - chrome);
+		const ratio = (photo.naturalWidth || photo.width || 3) / (photo.naturalHeight || photo.height || 2);
+		const sideRoom = isWide ? 280 : 0;
+		const maxWidth = Math.min(46 * 16, Math.max(160, stageEl.clientWidth - sideRoom));
+		const width = Math.floor(Math.min(maxWidth, available * ratio));
+		photo.style.width = '';
+		photo.style.height = '';
+		index.style.width = '';
+		if (width > 0) {
+			stageEl.style.setProperty('--photo-w', `${width}px`);
+			stageEl.style.setProperty('--photo-max-h', `${Math.floor(available)}px`);
+		}
+		layoutWindow();
+	};
+
+	layoutWindow();
+	fitPhoto();
+	document.fonts?.ready.then(() => fitPhoto());
+	window.addEventListener('resize', () => fitPhoto());
+</script>

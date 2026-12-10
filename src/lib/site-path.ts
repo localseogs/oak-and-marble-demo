@@ -25,3 +25,10 @@ function normalize(path: string): string {
 export function isCurrent(pathname: string, path: string): boolean {
 	return normalize(pathname) === normalize(sitePath(path));
 }
+
+/** True on the section page and on pages nested under it. */
+export function isInSection(pathname: string, path: string): boolean {
+	const current = normalize(pathname);
+	const target = normalize(sitePath(path));
+	return current === target || current.startsWith(`${target}/`);
+}

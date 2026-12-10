@@ -1,0 +1,100 @@
+---
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { serviceAreas, type ServiceArea } from '../../data/areas';
+import { company, editorial } from '../../data/home';
+import InquireSection from '../../components/InquireSection.astro';
+import { sitePath } from '../../lib/site-path';
+
+export function getStaticPaths() {
+	return serviceAreas.map((area, index) => ({
+		params: { city: area.slug },
+		props: { area, index },
+	}));
+}
+
+interface Props {
+	area: ServiceArea;
+	index: number;
+}
+
+const { area, index } = Astro.props;
+const photo = editorial[index % editorial.length];
+const neighbor = serviceAreas[(index + 1) % serviceAreas.length];
+const description = `Kitchen remodeling in ${area.name}, with the same studio in ${neighbor.name} and across Dallas–Fort Worth. Inquire for a complimentary consultation.`;
+---
+
+<Base title={`Kitchen Remodeling in ${area.name} — ${company.name}`} description={description}>
+	<SiteHeader />
+	<main id="content" class="leaf-page city-page">
+		<article class="leaf-sheet">
+			<figure class="leaf-sheet-photo">
+				<div class="leaf-sheet-frame">
+					<img
+						data-slide
+						src={photo.image.src}
+						width={photo.image.width}
+						height={photo.image.height}
+						alt={photo.alt}
+						title={photo.title}
+						style={`object-position: ${photo.focus}`}
+						decoding="async"
+					/>
+				</div>
+			</figure>
+			<div class="leaf-sheet-copy" data-slide style="--delay: 0.12s">
+				<p class="kicker">{area.name}</p>
+				<h1>Kitchen remodeling in {area.name}.</h1>
+				<p class="leaf-lead">
+					Oak &amp; Marble designs and remodels kitchens, bathrooms, and whole homes for homeowners in {area.name}. Kitchen remodeling is the primary work.
+				</p>
+				<p class="leaf-lead">
+					The consultation is complimentary. The design fee is separate and is not credited toward construction. A two-year warranty covers labor and materials, subject to the project warranty terms.
+				</p>
+				<ul class="leaf-points">
+					<li>Kitchen design and remodeling, planned around how the household cooks and gathers.</li>
+					<li>Bathroom design and remodeling, with materials and fixtures considered together.</li>
+					<li>Whole-home remodeling, quoted from the approved design and the scope.</li>
+					<li>The work is for homes that are already lived in. We do not build new houses.</li>
+				</ul>
+				<a class="hero-touch leaf-link" href={sitePath('/inquire')}>
+					<span>Inquire</span>
+					<span class="hero-touch-arrow" aria-hidden="true"></span>
+				</a>
+				<a class="hero-touch leaf-link" href={sitePath('/what-we-do')}>
+					<span>What we do</span>
+					<span class="hero-touch-arrow" aria-hidden="true"></span>
+				</a>
+			</div>
+		</article>
+		<section class="leaf-band" aria-labelledby="cities-title">
+			<div data-slide>
+				<p class="kicker">Also nearby</p>
+				<h2 id="cities-title">The communities we serve.</h2>
+				<p class="leaf-lead">
+					The same studio works in {area.name} and these communities across North Texas.
+				</p>
+				<a class="hero-touch leaf-link" href={sitePath('/areas')}>
+					<span>Where we work</span>
+					<span class="hero-touch-arrow" aria-hidden="true"></span>
+				</a>
+			</div>
+			<ul class="area-list">
+				{
+					serviceAreas.map((place) => (
+						<li>
+							{place.slug === area.slug ? (
+								<span aria-current="page">{place.name}</span>
+							) : (
+								<a href={sitePath(`/areas/${place.slug}`)}>{place.name}</a>
+							)}
+						</li>
+					))
+				}
+			</ul>
+		</section>
+	</main>
+	<InquireSection />
+	<SiteFooter />
+</Base>

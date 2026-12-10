@@ -1,0 +1,446 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { company } from '../data/home';
+import InquireSection from '../components/InquireSection.astro';
+import { sitePath } from '../lib/site-path';
+import aboutKitchen from '../assets/images/work/kitchen-oak-island-stools-and-pendants.webp';
+import livingWide from '../assets/images/work/living-room-loft-sectional-and-stair.webp';
+import officeShelves from '../assets/images/work/study-built-in-shelves-and-chairs.webp';
+import investmentKitchen from '../assets/images/work/kitchen-white-stone-island-wood-floors.webp';
+import bathroomPhoto from '../assets/images/work/bathroom-oak-vanity-and-freestanding-tub.webp';
+import closingRoom from '../assets/images/work/living-room-tall-ceiling-cream-sectional.webp';
+
+const description = 'The people behind kitchen remodeling at Oak & Marble in Dallas–Fort Worth, led by Ilia Ay and Or Cohen. Inquire for a complimentary consultation.';
+
+const story = [
+	`Design-build remodeling for ${company.serviceArea}, led by Ilia Ay and Or Cohen.`,
+	'For more than ten years, we have worked inside other people’s homes. Ilia started as a project manager at a respected remodeling firm, close to the schedule, the trades and the details of each job, and went on to lead its design and sales team. Or has always been the one on the job site, running production. Eight years ago we started our own remodeling company, and we have run it since — every relationship, every project and every standard our own.',
+	'Homeowners kept asking us for the same thing: one trusted team to design the room, help choose every material, and build it with real care. We have also designed, renovated and still own homes of our own, which taught us how a home must look and how it must hold up day to day.',
+	'Oak & Marble is our answer: design and construction under one roof, led by two partners who share the same passion for excellence and for the people we build for. Ilia leads the company and is accountable for every home. Or takes over the day construction starts and protects every detail you chose. You’re never handed off to a stranger. The two people who lead the company are the two people who stand behind your home.',
+];
+
+const partners = [
+	{
+		initials: 'IA',
+		name: 'Ilia Ay',
+		role: 'Founder & CEO',
+		text: 'Ilia is the head of the company. He sets the vision and the standard, leads the firm, and oversees every project and the client experience from the first conversation to the final reveal. He is accountable for every home we take on.',
+		quote: 'Every home we accept is a promise. My work is to set the standard and see that we keep it.',
+	},
+	{
+		initials: 'OC',
+		name: 'Or Cohen',
+		role: 'Partner & Director of Operations',
+		text: 'Or runs every job site, every crew and every schedule. He’s patient, precise and easy to talk to. He makes sure what was drawn is exactly what gets built, and he treats your home as if it were his own.',
+		quote: 'Once we start, my job is to protect three things: the design, the schedule and your house.',
+	},
+];
+
+const team = [
+	{
+		initials: 'SA',
+		name: 'Sol Ay',
+		role: 'Sales & Design Director',
+		text: 'Sol has eight years of experience as a sales and design director. She leads design consultations and material selections — the person you sit with at the table and walk the slab yard with.',
+	},
+	{
+		initials: 'O',
+		name: 'Odelia',
+		role: 'Office Manager & Bookkeeper',
+		text: 'Odelia keeps scheduling, paperwork and billing clear and on time, so the work stays organized from the first conversation through the final invoice.',
+	},
+	{
+		initials: 'C',
+		name: 'Christian',
+		role: 'Site Foreman',
+		text: 'Christian leads the crew on site day to day, keeping the work moving cleanly and making sure every detail is handled with care.',
+	},
+];
+
+const promise = [
+	{
+		index: '01',
+		name: 'Design together',
+		text: 'We plan the room with you and stay with every decision until it is right.',
+	},
+	{
+		index: '02',
+		name: 'Select everything',
+		text: 'Every material and finish is chosen together, getting to the bottom of every choice.',
+	},
+	{
+		index: '03',
+		name: 'One final price',
+		text: 'Then we prepare a very detailed estimate. That number is your price. Nothing is added on top unless you choose to add work.',
+	},
+];
+
+const beliefs = [
+	{
+		title: 'Planned before.',
+		text: 'Most of our work happens before a wall comes down: the drawings, the details and a locked price, as set out in our Price Promise.',
+	},
+	{
+		title: 'Chosen together.',
+		text: 'Stone, wood, tile and fixtures are chosen with you, in person, as one design.',
+	},
+	{
+		title: 'Cared for after.',
+		text: 'We stay with you after the reveal and stand behind our work. A two-year warranty covers labor and materials, subject to the project warranty terms.',
+	},
+];
+
+const chapters = [
+	{
+		id: 'story',
+		label: 'Our story',
+		kicker: 'Our story',
+		title: 'Two partners. One standard.',
+		dek: 'Both answer for your home.',
+		paragraphs: story,
+		image: aboutKitchen,
+		alt: 'A kitchen island in light oak, with a stone top, three stools, and brass pendants.',
+		imageTitle: 'Oak island, stools, and pendants',
+		focus: 'center',
+	},
+	{
+		id: 'partners',
+		label: 'The partners',
+		kicker: 'The partners',
+		title: 'The two people who stand behind your home.',
+		people: partners,
+		image: livingWide,
+		alt: 'A living room with a loft, a cream sectional, and a stair.',
+		imageTitle: 'Loft, sectional, and stair',
+		focus: 'center',
+	},
+	{
+		id: 'team',
+		label: 'The team',
+		kicker: 'The team',
+		title: 'Meet the team.',
+		intro: 'The partners lead the company. The team around them is who you will also come to know by name.',
+		people: team,
+		image: officeShelves,
+		alt: 'A study with charcoal walls, light wood shelves, and two chairs.',
+		imageTitle: 'Study with built-in shelves',
+		focus: 'center',
+	},
+	{
+		id: 'promise',
+		label: 'Price promise',
+		kicker: 'The Oak & Marble Price Promise',
+		title: 'You never pay upfront.',
+		dek: 'The number we give you is your final price.',
+		steps: promise,
+		image: investmentKitchen,
+		alt: 'A kitchen with a white stone island, wood floors, and a long run of cabinets.',
+		imageTitle: 'Stone island and wood floors',
+		focus: 'center',
+	},
+	{
+		id: 'beliefs',
+		label: 'What we believe',
+		kicker: 'What we believe',
+		title: 'Before, together, and after.',
+		beliefs,
+		image: bathroomPhoto,
+		alt: 'An oak vanity with a stone top, brass fittings, and a freestanding tub.',
+		imageTitle: 'Oak vanity and a freestanding tub',
+		focus: 'center',
+	},
+	{
+		id: 'begin',
+		label: 'Begin',
+		kicker: 'A project of your own',
+		title: 'Tell us about your home.',
+		intro: 'Begin with a conversation, or write directly.',
+		close: true,
+		image: closingRoom,
+		alt: 'A tall living room with a cream sectional, wood floors, and high windows.',
+		imageTitle: 'Tall living room',
+		focus: 'center',
+	},
+];
+---
+
+<Base title={`Our Story — ${company.name}`} description={description}>
+	<SiteHeader current="our-story" />
+	<main id="content" class="about-story" data-story style={`--chapters: ${chapters.length}`}>
+		<h1 class="visually-hidden">Our story of kitchen remodeling</h1>
+		<div class="about-story-sticky" data-story-sticky>
+			<nav class="about-story-index" aria-label="Story sections">
+				{
+					chapters.map((chapter, index) => (
+						<button
+							type="button"
+							data-story-tab
+							data-index={index}
+							class:list={[{ 'is-active': index === 0 }]}
+							aria-current={index === 0 ? 'true' : undefined}
+						>
+							{chapter.label}
+						</button>
+					))
+				}
+			</nav>
+			<div class="about-story-copy">
+				{
+					chapters.map((chapter, index) => (
+						<article
+							class:list={['about-story-panel', { 'is-active': index === 0 }]}
+							id={chapter.id}
+							data-story-panel
+							aria-labelledby={`${chapter.id}-title`}
+						>
+							<div class="about-story-track" data-story-track>
+							<p class="kicker">{chapter.kicker}</p>
+							<h2 id={`${chapter.id}-title`}>{chapter.title}</h2>
+							{chapter.dek && <p class="about-story-dek">{chapter.dek}</p>}
+							{chapter.intro && <p class="about-story-intro">{chapter.intro}</p>}
+							{
+								chapter.paragraphs && (
+									<div class="about-story-body">
+										{chapter.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+									</div>
+								)
+							}
+							{
+								chapter.people && (
+									<ul class="about-story-people">
+										{chapter.people.map((person) => (
+											<li>
+												<p class="about-story-name">
+													{person.name}
+													<span>{person.role}</span>
+												</p>
+												<p>{person.text}</p>
+												{'quote' in person && person.quote && <blockquote>{person.quote}</blockquote>}
+											</li>
+										))}
+									</ul>
+								)
+							}
+							{
+								chapter.steps && (
+									<ol class="about-story-steps">
+										{chapter.steps.map((step) => (
+											<li>
+												<span>{step.index}</span>
+												<p>
+													<strong>{step.name}.</strong> {step.text}
+												</p>
+											</li>
+										))}
+									</ol>
+								)
+							}
+							{
+								chapter.beliefs && (
+									<ul class="about-story-beliefs">
+										{chapter.beliefs.map((item) => (
+											<li>
+												<h3>{item.title}</h3>
+												<p>{item.text}</p>
+											</li>
+										))}
+									</ul>
+								)
+							}
+							{
+								chapter.close && (
+									<p class="about-story-intro">
+										Write to <a href={`mailto:${company.email}`}>{company.email}</a>.
+									</p>
+								)
+							}
+							{
+								chapter.close && (
+									<a class="hero-touch about-story-link" href={sitePath('/inquire')}>
+										<span>Begin a project</span>
+										<span class="hero-touch-arrow" aria-hidden="true"></span>
+									</a>
+								)
+							}
+							</div>
+						</article>
+					))
+				}
+			</div>
+			<figure class="about-story-photos">
+				{
+					chapters.map((chapter, index) => (
+						<img
+							data-story-photo
+							class:list={[{ 'is-active': index === 0 }]}
+							src={chapter.image.src}
+							width={chapter.image.width}
+							height={chapter.image.height}
+							alt={chapter.alt}
+							title={chapter.imageTitle}
+							data-alt={chapter.alt}
+							data-title={chapter.imageTitle}
+							style={`object-position: ${chapter.focus}`}
+							decoding="async"
+						/>
+					))
+				}
+				<a class="hero-touch photo-cta" href={sitePath('/inquire')}>
+					<span>Get in touch</span>
+					<span class="hero-touch-arrow" aria-hidden="true"></span>
+				</a>
+			</figure>
+		</div>
+	</main>
+	<InquireSection />
+	<SiteFooter />
+</Base>
+
+<noscript>
+	<style>
+		.about-story {
+			height: auto;
+		}
+		.about-story-sticky {
+			position: static;
+			height: auto;
+			display: block;
+		}
+		.about-story-panel {
+			display: block !important;
+			position: static;
+			opacity: 1;
+			overflow: visible;
+		}
+		.about-story-photos {
+			display: none;
+		}
+	</style>
+</noscript>
+
+<script>
+	const stage = document.querySelector<HTMLElement>('[data-story]');
+	const panels = [...(stage?.querySelectorAll<HTMLElement>('[data-story-panel]') ?? [])];
+	const photos = [...(stage?.querySelectorAll<HTMLImageElement>('[data-story-photo]') ?? [])];
+	const tabs = [...(stage?.querySelectorAll<HTMLButtonElement>('[data-story-tab]') ?? [])];
+
+	if (stage && panels.length > 1) {
+		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const tracks = panels.map((panel) => panel.querySelector<HTMLElement>('[data-story-track]'));
+		let current = 0;
+		let ranges: { overflow: number; travel: number }[] = [];
+		let total = 1;
+
+		const setActive = (index: number) => {
+			const next = Math.min(panels.length - 1, Math.max(0, index));
+			if (next === current) return;
+			current = next;
+			panels.forEach((panel, panelIndex) => {
+				panel.classList.toggle('is-active', panelIndex === next);
+			});
+			photos.forEach((photo, photoIndex) => {
+				const active = photoIndex === next;
+				photo.classList.toggle('is-active', active);
+				photo.alt = active ? photo.getAttribute('data-alt') || photo.alt : '';
+				if (active) {
+					const imageTitle = photo.getAttribute('data-title');
+					if (imageTitle) photo.title = imageTitle;
+				} else {
+					photo.removeAttribute('title');
+				}
+			});
+			tabs.forEach((tab, tabIndex) => {
+				const active = tabIndex === next;
+				tab.classList.toggle('is-active', active);
+				if (active) tab.setAttribute('aria-current', 'true');
+				else tab.removeAttribute('aria-current');
+			});
+			const activeTab = tabs[next];
+			if (activeTab && activeTab.parentElement) {
+				const rail = activeTab.parentElement;
+				rail.scrollTo({
+					top: activeTab.offsetTop - rail.clientHeight / 2 + activeTab.clientHeight / 2,
+					left: activeTab.offsetLeft - rail.clientWidth / 2 + activeTab.clientWidth / 2,
+					behavior: reduce ? 'auto' : 'smooth',
+				});
+			}
+		};
+
+		photos.forEach((photo, index) => {
+			if (photo.alt) photo.setAttribute('data-alt', photo.alt);
+			if (photo.title) photo.setAttribute('data-title', photo.title);
+			if (index !== 0) {
+				photo.alt = '';
+				photo.removeAttribute('title');
+			}
+		});
+
+		const measure = () => {
+			ranges = panels.map((panel, index) => {
+				const track = tracks[index];
+				const styles = getComputedStyle(panel);
+				const visible =
+					panel.clientHeight - (parseFloat(styles.paddingTop) || 0) - (parseFloat(styles.paddingBottom) || 0);
+				const overflow = Math.max(0, (track?.scrollHeight ?? 0) - visible);
+				const hold = Math.round(window.innerHeight * 0.22);
+				const travel = Math.max(Math.round(window.innerHeight * 0.72), overflow + hold);
+				return { overflow, travel };
+			});
+			total = Math.max(1, ranges.reduce((sum, range) => sum + range.travel, 0));
+			stage.style.height = `${total + window.innerHeight}px`;
+		};
+
+		const place = (index: number, offset: number) => {
+			tracks.forEach((track, trackIndex) => {
+				if (!track) return;
+				const y = trackIndex === index ? Math.round(offset) : 0;
+				track.style.transform = y ? `translate3d(0, ${-y}px, 0)` : '';
+			});
+		};
+
+		const read = () => {
+			const distance = Math.max(1, stage.offsetHeight - window.innerHeight);
+			const scrolled = Math.min(distance, Math.max(0, window.scrollY - stage.offsetTop));
+			const cursor = (scrolled / distance) * total;
+			let start = 0;
+			let index = ranges.length - 1;
+			let local = 0;
+			for (let i = 0; i < ranges.length; i++) {
+				if (cursor < start + ranges[i].travel || i === ranges.length - 1) {
+					index = i;
+					local = Math.min(ranges[i].travel, Math.max(0, cursor - start));
+					break;
+				}
+				start += ranges[i].travel;
+			}
+			setActive(index);
+			place(index, Math.min(ranges[index]?.overflow ?? 0, local));
+		};
+
+		tabs.forEach((tab, index) => {
+			tab.addEventListener('click', () => {
+				const distance = Math.max(1, stage.offsetHeight - window.innerHeight);
+				let start = 0;
+				for (let i = 0; i < index; i++) start += ranges[i]?.travel ?? 0;
+				const top = stage.offsetTop + (start / total) * distance + 2;
+				setActive(index);
+				place(index, 0);
+				window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
+			});
+		});
+
+		measure();
+		read();
+		window.addEventListener('scroll', read, { passive: true });
+		window.addEventListener('resize', () => {
+			measure();
+			read();
+		});
+		document.fonts?.ready.then(() => {
+			measure();
+			read();
+		});
+	}
+</script>

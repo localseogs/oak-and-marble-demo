@@ -1,0 +1,86 @@
+---
+import { company, projectTypes } from '../data/home';
+
+interface Props {
+	id?: string;
+}
+
+const { id = 'inquiry' } = Astro.props;
+---
+
+<form id={id} class="inquiry" data-slide style="--delay: 0.18s" data-email={company.email} novalidate aria-describedby={`${id}-note`}>
+	<div class="field">
+		<label for={`${id}-name`}>Name</label>
+		<input id={`${id}-name`} name="name" type="text" autocomplete="name" required maxlength="80" />
+	</div>
+	<div class="inquiry-row">
+		<div class="field">
+			<label for={`${id}-phone`}>Phone</label>
+			<input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" maxlength="40" />
+		</div>
+		<div class="field">
+			<label for={`${id}-email`}>Email</label>
+			<input id={`${id}-email`} name="email" type="email" autocomplete="email" required maxlength="120" />
+		</div>
+	</div>
+	<div class="field">
+		<label for={`${id}-kind`}>Project</label>
+		<select id={`${id}-kind`} name="kind" required>
+			<option value="">Select one</option>
+			{projectTypes.map((type) => <option value={type}>{type}</option>)}
+		</select>
+	</div>
+	<div class="field">
+		<label for={`${id}-message`}>Message</label>
+		<textarea id={`${id}-message`} name="message" required maxlength="2000"></textarea>
+	</div>
+	<button class="hero-touch inquiry-send" type="submit">
+		<span>Send request</span>
+		<span class="hero-touch-arrow" aria-hidden="true"></span>
+	</button>
+	<p class="form-note" id={`${id}-note`} role="status">This opens your email app with the message filled in.</p>
+</form>
+
+<script>
+	document.querySelectorAll<HTMLFormElement>('form.inquiry').forEach((form) => {
+		const note = form.querySelector('.form-note');
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+			const fields = form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+				'input, select, textarea',
+			);
+			let firstInvalid: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null = null;
+			fields.forEach((field) => {
+				field.removeAttribute('aria-invalid');
+				if (!field.checkValidity()) {
+					field.setAttribute('aria-invalid', 'true');
+					if (!firstInvalid) firstInvalid = field;
+				}
+			});
+			if (firstInvalid) {
+				if (note) note.textContent = 'Please complete the required fields.';
+				firstInvalid.reportValidity();
+				return;
+			}
+
+			const data = new FormData(form);
+			const email = form.dataset.email ?? '';
+			const name = String(data.get('name') ?? '').trim();
+			const from = String(data.get('email') ?? '').trim();
+			const phone = String(data.get('phone') ?? '').trim();
+			const kind = String(data.get('kind') ?? '').trim();
+			const message = String(data.get('message') ?? '').trim();
+			const lines = [`Name: ${name}`, `Email: ${from}`];
+			if (phone) lines.push(`Phone: ${phone}`);
+			lines.push(`Project: ${kind}`, '', message);
+			const href = `mailto:${email}?subject=${encodeURIComponent(`Inquiry from ${name}`)}&body=${encodeURIComponent(bodyFrom(lines))}`;
+
+			if (note) note.textContent = 'Opening your email app…';
+			window.location.href = href;
+		});
+	});
+
+	function bodyFrom(lines: string[]) {
+		return lines.join('\n');
+	}
+</script>

@@ -1,0 +1,395 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { company, processClose, processIntro, processPoints } from '../data/home';
+import InquireSection from '../components/InquireSection.astro';
+import { sitePath } from '../lib/site-path';
+import livingRoom from '../assets/images/work/living-room-fireplace-arched-niches.webp';
+import processDrawing from '../assets/images/kitchen-design-line-drawing.webp';
+import stoneBacksplash from '../assets/images/work/kitchen-stone-backsplash-brass-faucet.webp';
+import pricedKitchen from '../assets/images/work/kitchen-stone-island-stainless-appliances.webp';
+import revealKitchen from '../assets/images/work/kitchen-oak-island-stools-and-pendants.webp';
+
+const description =
+	'How kitchen remodeling proceeds in Dallas–Fort Worth: consultation, design, materials, then a locked price. Start with a complimentary consultation.';
+
+const stages = [
+	{
+		id: 'consultation',
+		index: processPoints[0].index,
+		name: processPoints[0].name,
+		text: processPoints[0].text,
+		short: 'Consultation',
+		caption: 'The house, as you live in it',
+		image: livingRoom,
+		alt: 'A living room with a fireplace, arched niches, and a cream sectional.',
+		focus: 'center 42%',
+		fit: 'cover',
+	},
+	{
+		id: 'design',
+		index: processPoints[1].index,
+		name: processPoints[1].name,
+		text: processPoints[1].text,
+		short: 'Design',
+		caption: 'Seen before it is built',
+		image: processDrawing,
+		alt: 'A line drawing of a kitchen with an island, three stools, globe pendants, and glass-front cabinets.',
+		focus: 'center',
+		fit: 'cover',
+	},
+	{
+		id: 'materials',
+		index: processPoints[2].index,
+		name: processPoints[2].name,
+		text: processPoints[2].text,
+		short: 'Materials',
+		caption: 'Chosen in one sitting',
+		image: stoneBacksplash,
+		alt: 'A warm stone backsplash behind a range, with a brass faucet.',
+		focus: 'center',
+		fit: 'cover',
+	},
+	{
+		id: 'pricing',
+		index: processPoints[3].index,
+		name: processPoints[3].name,
+		text: processPoints[3].text,
+		short: 'Pricing',
+		caption: 'Priced from the approved design',
+		image: pricedKitchen,
+		alt: 'A white stone kitchen island with stools, and stainless appliances along the wall.',
+		focus: 'center',
+		fit: 'cover',
+	},
+	{
+		id: 'reveal',
+		index: processClose.index,
+		name: processClose.name,
+		text: processClose.text,
+		short: 'Reveal',
+		caption: 'Ready for the walkthrough',
+		image: revealKitchen,
+		alt: 'A kitchen island in light oak, with a stone top, three stools, and brass pendants.',
+		focus: 'center 62%',
+		fit: 'cover',
+		close: true,
+	},
+];
+---
+
+<Base title={`Our Process — ${company.name}`} description={description}>
+	<SiteHeader current="our-process" />
+	<main id="content" class="process-journey" data-process style={`--stages: ${stages.length}`}>
+		<h1 class="visually-hidden">Our kitchen remodeling process</h1>
+		{
+			stages.map((stage, index) => (
+				<div class="process-mark" data-process-mark style={`--mark: ${index}`}></div>
+			))
+		}
+		<div class="process-pin">
+			<div class="process-photos" data-process-photos>
+				{
+					stages.map((stage, index) => (
+						<div
+							class:list={['process-frame', { 'is-active': index === 0 }]}
+							data-process-frame
+						>
+							<img
+								src={stage.image.src}
+								width={stage.image.width}
+								height={stage.image.height}
+								alt={stage.alt}
+								title={stage.name}
+								style={`object-position: ${stage.focus}`}
+								decoding="async"
+								fetchpriority={index === 0 ? 'high' : 'low'}
+							/>
+							<p class="process-caption">{stage.caption}</p>
+						</div>
+					))
+				}
+			</div>
+			<div class="process-panels">
+				{
+					stages.map((stage, index) => (
+						<article
+							class:list={['process-panel', { 'is-active': index === 0 }]}
+							id={stage.id}
+							data-process-panel
+							aria-labelledby={`${stage.id}-title`}
+							aria-hidden={index === 0 ? undefined : 'true'}
+							inert={index !== 0}
+						>
+							<figure class="process-still">
+								<img
+									src={stage.image.src}
+									width={stage.image.width}
+									height={stage.image.height}
+									alt={stage.alt}
+									title={stage.name}
+									style={`object-position: ${stage.focus}; object-fit: ${stage.fit}`}
+									decoding="async"
+								/>
+							</figure>
+							<div class="process-copy">
+								<p class="kicker">Our process</p>
+								<p class:list={['process-lead', { 'is-quiet': index !== 0 }]} aria-hidden={index === 0 ? undefined : 'true'}>
+									{processIntro.title} {processIntro.text}
+								</p>
+								<p class="process-count">
+									<span>{stage.index}</span>
+									<span>of 05</span>
+								</p>
+								<h2 id={`${stage.id}-title`}>{stage.name}</h2>
+								<p>{stage.text}</p>
+								<a class="hero-touch leaf-link" href={sitePath('/inquire')}>
+									<span>Get in touch</span>
+									<span class="hero-touch-arrow" aria-hidden="true"></span>
+								</a>
+							</div>
+						</article>
+					))
+				}
+			</div>
+			<nav class="process-rail" aria-label="Process stages">
+				<p class="process-rail-label" data-process-label>{stages[0].short}</p>
+				<div class="process-rail-steps">
+					{
+						stages.map((stage, index) => (
+							<a
+								href={`#${stage.id}`}
+								data-process-jump
+								data-index={index}
+								data-label={stage.short}
+								aria-current={index === 0 ? 'true' : undefined}
+								aria-label={`${stage.index} ${stage.name}`}
+							>
+								{stage.index}
+							</a>
+						))
+					}
+				</div>
+			</nav>
+		</div>
+	</main>
+	<InquireSection />
+	<SiteFooter />
+</Base>
+
+<noscript>
+	<style>
+		.process-journey {
+			height: auto;
+		}
+		.process-pin {
+			position: static;
+			display: block;
+			height: auto;
+			overflow: visible;
+		}
+		.process-photos,
+		.process-rail {
+			display: none;
+		}
+		.process-panels {
+			display: contents;
+		}
+		.process-panel {
+			position: static;
+			display: grid;
+			grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+			min-height: 70vh;
+			padding: 0;
+			opacity: 1;
+			visibility: visible;
+			transform: none;
+			border-top: 1px solid rgba(58, 52, 46, 0.16);
+		}
+		.process-copy {
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			gap: 0.85rem;
+			padding: 2rem 1.75rem;
+		}
+		.process-still {
+			display: block;
+			margin: 0;
+			min-height: 70vh;
+			background: #e7ddcf;
+		}
+		.process-still img {
+			width: 100%;
+			height: 100%;
+			min-height: 70vh;
+			object-fit: cover;
+		}
+	</style>
+</noscript>
+
+<script>
+	const root = document.querySelector<HTMLElement>('[data-process]');
+	const frames = [...(root?.querySelectorAll<HTMLElement>('[data-process-frame]') ?? [])];
+	const panels = [...(root?.querySelectorAll<HTMLElement>('[data-process-panel]') ?? [])];
+	const jumps = [...(root?.querySelectorAll<HTMLAnchorElement>('[data-process-jump]') ?? [])];
+	const railLabel = root?.querySelector<HTMLElement>('[data-process-label]');
+
+	const reducedNow = () => document.documentElement.getAttribute('data-a11y-motion') === 'reduce';
+
+	const ease = (value: number) => {
+		const t = Math.min(1, Math.max(0, value));
+		return t * t * (3 - 2 * t);
+	};
+
+	const clearMotion = () => {
+		frames.forEach((frame) => {
+			frame.style.opacity = '';
+			frame.style.visibility = '';
+			frame.style.clipPath = '';
+			const image = frame.querySelector('img');
+			if (image) image.style.transform = '';
+		});
+		panels.forEach((panel) => {
+			panel.style.opacity = '';
+			panel.style.visibility = '';
+			panel.style.transform = '';
+			panel.style.pointerEvents = '';
+			panel.removeAttribute('inert');
+			panel.removeAttribute('aria-hidden');
+		});
+	};
+
+	if (root && frames.length > 1 && frames.length === panels.length) {
+		const ids = panels.map((panel) => panel.id);
+		if (!reducedNow()) {
+			const marks = [...root.querySelectorAll<HTMLElement>('[data-process-mark]')];
+			ids.forEach((id, index) => {
+				panels[index].removeAttribute('id');
+				if (marks[index]) marks[index].id = id;
+			});
+			document.documentElement.style.scrollBehavior = 'auto';
+		}
+
+		const arrive = 1.07;
+		const settle = 1.025;
+		let shown = -1;
+
+		const mark = (index: number) => {
+			if (index === shown) return;
+			shown = index;
+			if (railLabel) railLabel.textContent = jumps[index]?.dataset.label || '';
+			jumps.forEach((jump, jumpIndex) => {
+				if (jumpIndex === index) jump.setAttribute('aria-current', 'true');
+				else jump.removeAttribute('aria-current');
+			});
+			panels.forEach((panel, panelIndex) => {
+				const active = panelIndex === index;
+				panel.classList.toggle('is-active', active);
+				panel.toggleAttribute('inert', !active);
+				if (active) panel.removeAttribute('aria-hidden');
+				else panel.setAttribute('aria-hidden', 'true');
+			});
+			frames.forEach((frame, frameIndex) => {
+				frame.classList.toggle('is-active', frameIndex === index);
+			});
+		};
+
+		const paint = () => {
+			if (reducedNow()) {
+				root.classList.add('is-steady');
+				root.style.removeProperty('--progress');
+				clearMotion();
+				return;
+			}
+
+			root.classList.remove('is-steady');
+			const distance = root.offsetHeight - window.innerHeight;
+			const scrolled = window.scrollY - root.offsetTop;
+			const progress = distance <= 0 ? 0 : Math.min(1, Math.max(0, scrolled / distance));
+			const count = panels.length;
+			const scaled = progress * count;
+			const index = Math.min(count - 1, Math.floor(scaled));
+			const local = scaled - index;
+			const blend = index < count - 1 ? ease((local - 0.5) / 0.5) : 0;
+			const copyBlend = index < count - 1 ? ease((local - 0.84) / 0.16) : 0;
+			const drift = index === count - 1 ? local : Math.min(1, local / 0.84);
+
+			root.style.setProperty('--progress', progress.toFixed(4));
+			mark(copyBlend > 0.5 ? index + 1 : index);
+
+			frames.forEach((frame, frameIndex) => {
+				const image = frame.querySelector('img');
+				let opacity = 0;
+				let scale = arrive;
+				if (frameIndex === index) {
+					opacity = 1 - blend;
+					scale = arrive - (arrive - settle) * drift;
+				} else if (frameIndex === index + 1) {
+					opacity = blend;
+					scale = arrive + (1 - blend) * 0.03;
+				}
+				frame.style.opacity = opacity.toFixed(3);
+				frame.style.visibility = opacity < 0.01 ? 'hidden' : 'visible';
+				frame.style.clipPath = 'none';
+				if (image) image.style.transform = `scale(${scale.toFixed(4)})`;
+			});
+
+			panels.forEach((panel, panelIndex) => {
+				let opacity = 0;
+				if (panelIndex === index) opacity = 1 - copyBlend;
+				else if (panelIndex === index + 1) opacity = copyBlend;
+				panel.style.opacity = opacity.toFixed(3);
+				panel.style.visibility = opacity < 0.02 ? 'hidden' : 'visible';
+				panel.style.transform = 'none';
+				panel.style.pointerEvents = panelIndex === shown ? 'auto' : 'none';
+			});
+		};
+
+		const go = (index: number, behavior: ScrollBehavior) => {
+			const distance = root.offsetHeight - window.innerHeight;
+			const top = root.offsetTop + (distance / panels.length) * index + 1;
+			window.scrollTo({ top, behavior });
+		};
+
+		jumps.forEach((jump, index) => {
+			jump.addEventListener('click', (event) => {
+				if (reducedNow()) return;
+				event.preventDefault();
+				go(index, 'smooth');
+				history.replaceState(null, '', `#${ids[index]}`);
+			});
+		});
+
+		let ticking = false;
+		const onScroll = () => {
+			if (ticking) return;
+			ticking = true;
+			window.requestAnimationFrame(() => {
+				ticking = false;
+				paint();
+			});
+		};
+
+		const applyHash = () => {
+			const hashIndex = ids.indexOf(location.hash.slice(1));
+			if (hashIndex > 0 && !reducedNow()) go(hashIndex, 'auto');
+			paint();
+			if (!reducedNow()) document.documentElement.style.scrollBehavior = '';
+		};
+
+		if (document.documentElement.classList.contains('is-loading')) {
+			window.addEventListener('oak-loader-done', applyHash);
+		} else {
+			applyHash();
+		}
+
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', paint);
+		new MutationObserver(paint).observe(document.documentElement, {
+			attributes: true,
+			attributeFilter: ['data-a11y-motion'],
+		});
+	}
+</script>

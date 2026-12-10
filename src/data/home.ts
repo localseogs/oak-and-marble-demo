@@ -1,91 +1,81 @@
-import { publicPath } from '../lib/site-path';
-import heroStill from '../assets/images/hero-kitchen-still.jpg';
-import kitchenPhoto from '../assets/images/editorial-kitchen.jpg';
-import bathroomPhoto from '../assets/images/editorial-bathroom.jpg';
-import wholeHomePhoto from '../assets/images/editorial-whole-home.jpg';
-import aboutKitchenPhoto from '../assets/images/about-walnut-kitchen.jpg';
-import processDrawing from '../assets/images/process-kitchen-drawing.jpg';
-import kitchenGathering from '../assets/images/portfolio/kitchen-gathering.jpg';
-import kitchenRange from '../assets/images/portfolio/kitchen-range.jpg';
-import kitchenIsland from '../assets/images/portfolio/kitchen-island.jpg';
-import livingStair from '../assets/images/portfolio/living-stair.jpg';
-import livingSofas from '../assets/images/portfolio/living-sofas.jpg';
-import livingWide from '../assets/images/portfolio/living-wide.jpg';
-import officeShelves from '../assets/images/portfolio/office-shelves.jpg';
-import officeDesk from '../assets/images/portfolio/office-desk.jpg';
-import bathVanity from '../assets/images/portfolio/bath-vanity.jpg';
-import bathTub from '../assets/images/portfolio/bath-tub.jpg';
-import bathShower from '../assets/images/portfolio/bath-shower.jpg';
-import outdoorHearth from '../assets/images/portfolio/outdoor-hearth.jpg';
-import outdoorPool from '../assets/images/portfolio/outdoor-pool.jpg';
-import outdoorFront from '../assets/images/portfolio/outdoor-front.jpg';
-import marblePhoto from '../assets/images/materials/marble-shower.jpg';
-import quartzitePhoto from '../assets/images/materials/quartzite-slab.jpg';
-import naturalStonePhoto from '../assets/images/materials/natural-stone.jpg';
-import walnutPhoto from '../assets/images/materials/walnut.jpg';
-import whiteOakPhoto from '../assets/images/materials/white-oak.jpg';
-import cabinetryPhoto from '../assets/images/materials/european-cabinetry.jpg';
-import investmentKitchen from '../assets/images/investment-kitchen.jpg';
+import processDrawing from '../assets/images/kitchen-design-line-drawing.webp';
+import marblePhoto from '../assets/images/materials/marble-shower-wall.webp';
+import quartzitePhoto from '../assets/images/materials/quartzite-slab.webp';
+import naturalStonePhoto from '../assets/images/materials/travertine-stone-niche.webp';
+import walnutPhoto from '../assets/images/materials/walnut-cabinet-doors.webp';
+import whiteOakPhoto from '../assets/images/materials/white-oak-drawer.webp';
+import cabinetryPhoto from '../assets/images/materials/european-flat-panel-cabinetry.webp';
+import photoP3Island from '../assets/images/work/kitchen-white-stone-island-wood-floors.webp';
+import photoP3IslandWide from '../assets/images/work/kitchen-stone-island-stainless-appliances.webp';
+import photoP4LivingTall from '../assets/images/work/living-room-tall-ceiling-cream-sectional.webp';
+import photoP4LivingFire from '../assets/images/work/living-room-fireplace-arched-niches.webp';
+import photoP4LivingLoft from '../assets/images/work/living-room-loft-sectional-and-stair.webp';
+import photoP4KitchenRun from '../assets/images/work/kitchen-pale-island-wood-cabinets.webp';
+import photoP4KitchenIsland from '../assets/images/work/kitchen-oak-island-stools-and-pendants.webp';
+import photoP4KitchenRange from '../assets/images/work/kitchen-oak-island-seen-from-range.webp';
+import photoP4BathTub from '../assets/images/work/bathroom-oak-vanity-and-freestanding-tub.webp';
+import photoP4BathVanity from '../assets/images/work/primary-bath-oak-vanity-stone-and-tub.webp';
+import photoP4BathStone from '../assets/images/work/bathroom-warm-stone-vanity-glass-shower.webp';
 
 export const company = {
 	name: 'Oak & Marble',
 	mark: 'Design · Build · Remodel',
 	email: 'hello@oakandmarble.com',
 	place: 'Colleyville and North Texas',
+	serviceArea: 'Colleyville, Southlake, Westlake, the Park Cities, and Dallas–Fort Worth',
+	heroLocale:
+		'Luxury design-build remodeling in Colleyville, Southlake, Westlake, and the Park Cities.',
 };
+
+export { serviceAreas } from './areas';
 
 export const heroPhoto = {
-	src: heroStill.src,
-	width: heroStill.width,
-	height: heroStill.height,
-	alt: 'A kitchen with a marble island, a dark bowl, a brass faucet, walnut cabinets, and an arched opening into a living room.',
-};
-
-export const heroVideo = {
-	src: publicPath('hero-kitchen.mp4'),
-	poster: publicPath('hero-kitchen-poster.jpg'),
-	width: 2560,
-	height: 1440,
-	label: 'A view from oak kitchen cabinets across a marble island toward a living room and stair.',
+	src: photoP4KitchenRange.src,
+	width: photoP4KitchenRange.width,
+	height: photoP4KitchenRange.height,
+	alt: 'A kitchen with a light oak island, a stone top, three stools, white pendants, and a range hood.',
+	title: 'Oak island seen from the range',
 };
 
 export const aboutPhoto = {
-	image: aboutKitchenPhoto,
-	alt: 'A kitchen with walnut cabinets, a marble island, and two dome pendants.',
-	focus: 'center',
+	image: photoP4KitchenIsland,
+	alt: 'A kitchen island in light oak, with a stone top, three stools, and brass pendants.',
+	title: 'Oak island, stools, and pendants',
+	focus: 'center 62%',
 };
 
 export const processPhoto = {
 	image: processDrawing,
 	alt: 'A line drawing of a kitchen with an island, three stools, globe pendants, and glass-front cabinets.',
+	title: 'Kitchen line drawing',
 	focus: 'center',
 };
 
 export const processIntro = {
 	title: 'From Vision to Reality.',
-	text: 'The consultation is complimentary for a limited time. The design fee is separate and is not credited toward construction.',
+	text: 'Five steps, one team. Every decision is designed, drawn and priced before construction begins.',
 };
 
 export const processPoints = [
 	{
 		index: '01',
 		name: 'Initial consultation',
-		text: 'Complimentary for a limited time. We learn how you live, and what the home can become.',
+		text: 'A complimentary consultation. We walk the house and learn how you cook, gather, and use the rooms.',
 	},
 	{
 		index: '02',
-		name: 'Concept and design',
-		text: 'A separate design phase, with its own fee. That fee is not credited toward construction.',
+		name: 'Design',
+		text: 'A dedicated design engagement: layout, drawings and 3D visuals, so you see the finished room before we build it.',
 	},
 	{
 		index: '03',
 		name: 'Material selection',
-		text: 'Visualizations, cabinetry, fixtures, and finishes, in one design.',
+		text: 'Cabinetry, stone, fixtures, and finishes chosen in one sitting and recorded in the drawings.',
 	},
 	{
 		index: '04',
-		name: 'Construction',
-		text: 'An estimate follows the approved design and the agreed scope. Financing is not currently offered.',
+		name: 'Construction pricing',
+		text: 'Construction is priced from your approved design, with one fixed scope and a dedicated project manager.',
 	},
 ];
 
@@ -98,128 +88,109 @@ export const processClose = {
 
 export const editorial = [
 	{
-		title: 'The Kitchen & Cabinetry',
-		image: kitchenPhoto,
-		alt: 'A kitchen with a marble island, globe pendants, light wood cabinets, and three stools.',
+		title: 'Kitchen Design & Remodel',
+		href: '/services/kitchen',
+		image: photoP4KitchenRange,
+		alt: 'A light oak kitchen island with stools, seen from the range.',
 		focus: 'center 62%',
 	},
 	{
-		title: 'The Bathroom',
-		image: bathroomPhoto,
-		alt: 'A bathroom with a walnut vanity, arched mirrors, marble walls, a glass shower, and a freestanding tub.',
+		title: 'Bathroom Design & Remodel',
+		href: '/services/bathroom',
+		image: photoP4BathVanity,
+		alt: 'A primary bath with an oak vanity, a stone top, a freestanding tub, and a glass shower.',
 		focus: 'center',
 	},
 	{
-		title: 'The Whole Home',
-		image: wholeHomePhoto,
-		alt: 'A living room with curved sofas, a fireplace, tall windows, and a stair.',
+		title: 'Whole-Home Design & Remodel',
+		href: '/services/whole-home',
+		image: photoP4LivingFire,
+		alt: 'A living room with a fireplace, arched niches, and a cream sectional.',
 		focus: 'center 42%',
 	},
 ];
 
 export const portfolio = [
 	{
-		room: 'Kitchen design & Remodel',
+		room: 'Kitchen Design & Remodel',
 		title: 'The kitchen',
-		text: 'Light wood, a stone island, and brass fittings. Cooking and gathering share the room.',
+		text: 'Light oak, a stone island, and pendants over the stools. Cooking and gathering share the room.',
 		photos: [
 			{
-				image: kitchenGathering,
-				alt: 'A kitchen with a light wood island, brass stools, a dining table, and wood upper cabinets.',
-				caption: 'Island, dining table, and light wood cabinets.',
+				image: photoP4KitchenIsland,
+				alt: 'A kitchen island in light oak, with a stone top, three stools, and brass pendants.',
+				caption: 'Oak island, stone top, and three stools.',
 			},
 			{
-				image: kitchenRange,
-				alt: 'A gas range in a stone backsplash, with a brass faucet and a marble counter.',
-				caption: 'Stone backsplash and a brass faucet.',
-			},
-			{
-				image: kitchenIsland,
-				alt: 'A kitchen island with a brass faucet, light wood cabinets, and the dining table beyond.',
+				image: photoP4KitchenRange,
+				alt: 'A light oak kitchen island with stools, seen from the range.',
 				caption: 'The island, seen from the range.',
 			},
+			{
+				image: photoP4KitchenRun,
+				alt: 'A kitchen with wood lower cabinets, a pale stone counter, and a wood floor.',
+				caption: 'Wood cabinets and a pale stone counter.',
+			},
 		],
 	},
 	{
-		room: 'Whole home design & remodel',
-		title: 'The living room',
-		text: 'Tall windows, a fireplace, and a stair that stays part of the room.',
+		room: 'Kitchen Design & Remodel',
+		title: 'A stone island',
+		text: 'A long stone island, wood floors, and cabinets in a clear run.',
 		photos: [
 			{
-				image: livingStair,
-				alt: 'A living room with white sofas, a stone fireplace, light wood floors, and a stair.',
-				caption: 'Sofas, a fireplace, and the stair.',
+				image: photoP3Island,
+				alt: 'A kitchen with a white stone island, wood floors, and a long run of cabinets.',
+				caption: 'Stone island and wood floors.',
 			},
 			{
-				image: livingSofas,
-				alt: 'A living room with curved white sofas, a fireplace, and a stair under a tall ceiling.',
-				caption: 'Curved seating under a tall ceiling.',
-			},
-			{
-				image: livingWide,
-				alt: 'A wide living room with white sofas, a loft above, and glass doors to the yard.',
-				caption: 'The room opening toward the yard.',
+				image: photoP3IslandWide,
+				alt: 'A white stone kitchen island with stools, and stainless appliances along the wall.',
+				caption: 'The island and the run of appliances.',
 			},
 		],
 	},
 	{
-		room: 'Whole home design & remodel',
-		title: 'The office',
-		text: 'Charcoal walls, a glass desk, and light wood shelves.',
-		photos: [
-			{
-				image: officeShelves,
-				alt: 'An office with charcoal walls, a glass desk, a light chair, and light wood built-in shelves.',
-				caption: 'A glass desk facing light wood shelves.',
-			},
-			{
-				image: officeDesk,
-				alt: 'An office with a glass desk, a patterned chair, charcoal walls, and open shelves.',
-				caption: 'The desk, the chair, and a doorway to the hall.',
-			},
-		],
-	},
-	{
-		room: 'Bathroom design & remodel',
+		room: 'Bathroom Design & Remodel',
 		title: 'The bathroom',
-		text: 'Oak, marble, and a freestanding tub. A quiet room at the end of the day.',
+		text: 'Oak, stone, and a freestanding tub. A quiet room at the end of the day.',
 		photos: [
 			{
-				image: bathVanity,
-				alt: 'A bathroom with a light oak double vanity, a marble top, and two mirrors.',
-				caption: 'Oak vanity and paired mirrors.',
+				image: photoP4BathVanity,
+				alt: 'A primary bath with an oak vanity, a stone top, a freestanding tub, and a glass shower.',
+				caption: 'Oak vanity, stone top, and a freestanding tub.',
 			},
 			{
-				image: bathTub,
-				alt: 'A freestanding tub against a marble wall.',
-				caption: 'A freestanding tub against marble.',
+				image: photoP4BathTub,
+				alt: 'An oak vanity with a stone top, brass fittings, and a freestanding tub.',
+				caption: 'The vanity, the tub, and brass fittings.',
 			},
 			{
-				image: bathShower,
-				alt: 'A glass shower and a freestanding tub in a marble bathroom.',
-				caption: 'Glass shower and the tub beyond.',
+				image: photoP4BathStone,
+				alt: 'A bathroom vanity in warm stone, with brass fittings and a glass shower.',
+				caption: 'Warm stone, brass, and a glass shower.',
 			},
 		],
 	},
 	{
-		room: 'Whole home design & remodel',
-		title: 'Beside the pool',
-		text: 'A covered room next to the water, with a fireplace for the evening.',
+		room: 'Whole-Home Design & Remodel',
+		title: 'The living room',
+		text: 'A tall room, a fireplace, and seating in warm light.',
 		photos: [
 			{
-				image: outdoorHearth,
-				alt: 'A covered patio with a fireplace, blue seating, and a pool beyond.',
-				caption: 'Fireplace, seating, and the pool.',
+				image: photoP4LivingFire,
+				alt: 'A living room with a fireplace, arched niches, and a cream sectional.',
+				caption: 'Fireplace, arched niches, and a cream sectional.',
 			},
 			{
-				image: outdoorPool,
-				alt: 'A swimming pool lit at dusk, with lounge chairs along the water.',
-				caption: 'The pool, lit for the evening.',
+				image: photoP4LivingLoft,
+				alt: 'A living room with a loft, a cream sectional, and a stair.',
+				caption: 'A loft, a sectional, and the stair.',
 			},
 			{
-				image: outdoorFront,
-				alt: 'The front of a stone house at dusk, with a wood door and warm windows.',
-				caption: 'The front of the house at dusk.',
+				image: photoP4LivingTall,
+				alt: 'A tall living room with a cream sectional, wood floors, and high windows.',
+				caption: 'The room under a tall ceiling.',
 			},
 		],
 	},
@@ -227,42 +198,75 @@ export const portfolio = [
 
 export const services = [
 	{
-		title: 'Whole-home',
-		kicker: 'Design & remodeling',
-		text: 'Unified planning and remodeling across the rooms that shape everyday life.',
-	},
-	{
-		title: 'Kitchen',
+		slug: 'kitchen',
+		href: '/services/kitchen',
+		title: 'Kitchen Design & Remodel',
 		kicker: 'Primary focus',
-		text: 'Personalized layouts, cabinetry, surfaces, finishes, and construction. A thoughtfully designed center of the home.',
+		text: 'Layout, custom cabinetry, stone, and lighting, designed and built as one kitchen.',
 		primary: true,
+		image: photoP4KitchenRange,
+		alt: 'A light oak kitchen island with stools, seen from the range.',
+		focus: 'center 62%',
+		points: [
+			'Layout planned around how the household cooks and gathers.',
+			'Cabinetry, surfaces, fixtures, and finishes chosen as one design.',
+			'Construction follows the approved design and the agreed scope.',
+		],
+		investment: '/investment-guide/kitchen',
 	},
 	{
-		title: 'Bathroom',
-		kicker: 'Design & remodeling',
-		text: 'Thoughtful materials, refined fixtures, and a considered use of space.',
+		slug: 'bathroom',
+		href: '/services/bathroom',
+		title: 'Bathroom Design & Remodel',
+		kicker: 'Design & Remodel',
+		text: 'A fitted vanity, stone, and fixtures drawn for the room, then built from that plan.',
+		image: photoP4BathVanity,
+		alt: 'A primary bath with an oak vanity, a stone top, a freestanding tub, and a glass shower.',
+		focus: 'center',
+		points: [
+			'A room planned for the start and the end of the day.',
+			'Vanity, stone, and fixtures drawn together.',
+			'Built from that plan, including the shower, the tub, and the light.',
+		],
+		investment: '/investment-guide/bath',
+	},
+	{
+		slug: 'whole-home',
+		href: '/services/whole-home',
+		title: 'Whole-Home Design & Remodel',
+		kicker: 'Design & Remodel',
+		text: 'Rooms planned together, with cabinetry, stone, and lighting carried from one space to the next.',
+		image: photoP4LivingFire,
+		alt: 'A living room with a fireplace, arched niches, and a cream sectional.',
+		focus: 'center 42%',
+		points: [
+			'Rooms that share a life, planned so the house still feels like one home.',
+			'Cabinetry, stone, and lighting carried across the rooms in the scope.',
+			'The same sequence applies: consultation, design, materials, then construction.',
+		],
+		investment: '/investment-guide#whole-home-title',
 	},
 ];
 
 export const principles = [
 	{
-		title: 'Thoughtful design',
-		text: 'We begin with lifestyle, function, and a tailored design vision.',
+		title: 'Space planning',
+		text: 'We start with how you cook, gather, and move through the house, then draw that plan.',
 	},
 	{
-		title: 'Personal service',
-		text: 'A Sales Director and Lead Designer guide each client through the journey.',
+		title: 'One team',
+		text: 'A Sales Director and Lead Designer stay from the first meeting through the walkthrough.',
 	},
 	{
 		title: 'Complete delivery',
-		text: 'From design approval and permitting to construction and the final walkthrough.',
+		text: 'From the approved drawings and the permit to construction and the final walkthrough.',
 	},
 ];
 
 export const statement = {
-	missionLabel: 'Mission Statement',
+	missionLabel: 'How we work',
 	mission:
-		"To transform homes through thoughtful design, quality craftsmanship, and a personalized remodeling experience that brings every client's vision to life.",
+		'Oak & Marble draws the kitchen, bath, or whole home, selects the cabinetry and stone with you, and builds from that plan with the same team.',
 };
 
 export const assurance = [
@@ -326,115 +330,37 @@ export const materials = [
 ];
 
 export const investmentPhoto = {
-	image: investmentKitchen,
-	alt: 'A dark kitchen with brass hardware, a white stone island, globe pendants, and a herringbone wood floor.',
+	image: photoP4KitchenRange,
+	alt: 'A light oak kitchen island with stools, seen from the range.',
+	title: 'Oak island seen from the range',
 };
 
 export const investmentGuide = {
 	title: 'Clarity before construction.',
-	text: 'Every project is unique. A typical project cost depends on the design, materials, and scope. It is not a starting price, a minimum budget, or a fixed quote.',
+	text: 'These ranges show what our clients typically invest. Your design sets the final number.',
 };
-
-const kitchenInvestment = '$120,000–$170,000';
-const bathroomInvestment = '$75,000';
-
-const kitchenRows = [
-	{
-		title: 'Cabinetry',
-		text: 'Standard cabinets, with little decorative detail and a limited choice of color and finish.',
-	},
-	{
-		title: 'Countertops',
-		text: 'Entry-level quartz, or a surface in a similar range, with a standard edge. Slab choice and pattern matching are limited.',
-	},
-	{
-		title: 'Layout & Structural',
-		text: 'The kitchen footprint stays largely as it is. Appliances, plumbing, walls, windows, and doorways generally remain where they are.',
-	},
-	{
-		title: 'Lighting',
-		text: 'Recessed lights or replacement fixtures on the existing electrical layout. Layering, extra controls, and cabinet lighting are limited.',
-	},
-	{
-		title: 'Tile & Backsplash',
-		text: 'Ceramic, porcelain, or subway tile in a straightforward pattern, with little custom detailing.',
-	},
-	{
-		title: 'Fixtures',
-		text: 'Standard faucets, sinks, cabinet hardware, and plumbing fixtures, chosen for fit and availability.',
-	},
-	{
-		title: 'Design & Project Management',
-		text: 'A designer and a project manager, drawings, a defined scope, and an agreed project price, for a smaller, finish-focused project. The consultation is complimentary. The design fee is separate and is not credited toward construction.',
-	},
-	{
-		title: 'Appliances',
-		text: 'Design and specification for a standard package, often in the existing locations, without custom panels or major utility changes. The purchase cost is not included in this range.',
-	},
-];
-
-export const investmentSheets = [
-	{
-		id: 'kitchen',
-		label: 'Kitchen',
-		amount: kitchenInvestment,
-		text: 'A large, finish-only kitchen at a basic level. Typical cost range for this scope, not a quote or a starting price. Appliance purchase is not included.',
-		image: kitchenPhoto,
-		alt: 'A kitchen with a marble island, globe pendants, light wood cabinets, and three stools.',
-		focus: 'center 46%',
-		rows: kitchenRows,
-	},
-	{
-		id: 'bathroom',
-		label: 'Bathroom',
-		amount: bathroomInvestment,
-		text: 'Typical project cost, not a starting price, a minimum budget, or a fixed quote.',
-		image: bathroomPhoto,
-		alt: 'A bathroom with a walnut vanity, arched mirrors, marble walls, a glass shower, and a freestanding tub.',
-		focus: 'center',
-		rows: [] as { title: string; text: string }[],
-	},
-	{
-		id: 'whole-home',
-		label: 'Whole home',
-		amount: 'Custom quote',
-		text: 'Whole-home remodeling is priced according to the scope of the project and the approved design.',
-		image: wholeHomePhoto,
-		alt: 'A living room with curved sofas, a fireplace, tall windows, and a stair.',
-		focus: 'center 42%',
-		rows: [] as { title: string; text: string }[],
-	},
-];
-
-export const investmentTerms = [
-	'These figures are typical project costs. They are not starting prices, minimum budgets, or fixed quotes.',
-	'For a limited time, the initial consultation is complimentary.',
-	'Design is a separate phase. The design fee is not credited toward construction.',
-	'Construction is priced separately, from the approved design and the agreed scope.',
-	'Financing is not currently offered.',
-];
 
 export const investments = [
 	{
-		title: 'Kitchen design & remodeling',
-		amount: kitchenInvestment,
-		note: 'Typical cost range. Not a quote or a starting price.',
+		title: 'Kitchen Design & Remodel',
+		amount: '$175,000–$360,000',
+		note: 'Most kitchen clients invest in this Signature range.',
 	},
 	{
-		title: 'Bathroom design & remodeling',
-		amount: bathroomInvestment,
-		note: 'Typical project cost. Not a quote or a starting price.',
+		title: 'Bathroom Design & Remodel',
+		amount: '$110,000–$140,000',
+		note: 'Most primary-bath clients invest in this Signature range.',
 	},
 	{
-		title: 'Whole-home design & remodeling',
-		amount: 'Custom quote',
-		note: 'Priced from the scope and the approved design.',
+		title: 'Whole-Home Design & Remodel',
+		amount: 'From the design',
+		note: 'Priced once the drawings and the scope are approved.',
 	},
 ];
 
 export const projectTypes = [
-	'Kitchen design & remodeling',
-	'Bathroom design & remodeling',
-	'Whole-home design & remodeling',
+	'Kitchen Design & Remodel',
+	'Bathroom Design & Remodel',
+	'Whole-Home Design & Remodel',
 	'Not sure yet',
 ];

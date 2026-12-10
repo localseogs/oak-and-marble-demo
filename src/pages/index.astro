@@ -1,11 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import serviceAreaMap from '../assets/images/dallas-fort-worth-service-area-map.webp';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import InquiryForm from '../components/InquiryForm.astro';
 import {
 	aboutPhoto,
 	company,
 	editorial,
+	serviceAreas,
 	heroPhoto,
 	investmentGuide,
 	investmentPhoto,
@@ -16,13 +19,12 @@ import {
 	processIntro,
 	processPhoto,
 	processPoints,
-	projectTypes,
 	statement,
 } from '../data/home';
 import { sitePath } from '../lib/site-path';
 
 const description =
-	'Oak & Marble is a design-build remodeling firm in Colleyville and North Texas. Kitchen design and remodeling leads the work, with whole-home and bathroom remodeling.';
+	`Kitchen remodeling in ${company.serviceArea}. Inquire for a complimentary consultation.`;
 
 const portfolioSlides = portfolio.flatMap((project) =>
 	project.photos.map((photo) => ({
@@ -42,7 +44,7 @@ const portfolioNext = portfolioSlides[1] ?? portfolioSlides[0];
 
 ---
 
-<Base title={`${company.name} — ${company.mark}`} description={description}>
+<Base title={`Kitchen Remodeling — ${company.name}`} description={description}>
 	<SiteHeader />
 	<main id="content">
 		<section class="hero" aria-labelledby="approach-title">
@@ -52,21 +54,26 @@ const portfolioNext = portfolioSlides[1] ?? portfolioSlides[0];
 				width={heroPhoto.width}
 				height={heroPhoto.height}
 				alt={heroPhoto.alt}
+				title={heroPhoto.title}
+				fetchpriority="high"
 				decoding="async"
 			/>
 			<div class="hero-veil" data-hero-veil aria-hidden="true"></div>
 			<div class="hero-copy">
 				<h1 id="approach-title">
-					<span>Build.</span>
-					<span class="hero-emphasis">Design.</span>
+					<span>Design.</span>
+					<span class="hero-emphasis">Build.</span>
 					<span class="hero-last">Remodel.</span>
+					<span class="visually-hidden">Kitchen remodeling.</span>
 				</h1>
 				<div class="hero-aside">
-					<p>
-						From the first design conversation to the final detail, thoughtful design and craftsmanship
-						come together for a home that feels distinctly yours.
-					</p>
-					<a class="hero-touch" href="#inquire">
+					<div class="hero-aside-copy">
+						<p>
+							One studio designs and builds your kitchen, bath or whole home in {company.serviceArea}, from
+							the first sketch to the final walkthrough.
+						</p>
+					</div>
+					<a class="hero-touch" href={sitePath('/inquire')}>
 						<span>Get in touch</span>
 						<span class="hero-touch-arrow" aria-hidden="true"></span>
 					</a>
@@ -77,17 +84,17 @@ const portfolioNext = portfolioSlides[1] ?? portfolioSlides[0];
 		<section class="about-overlap cover" id="about" aria-labelledby="about-title">
 			<div class="about-overlap-grid">
 				<div class="about-overlap-copy">
-					<p class="about-overlap-kicker" data-fade style="--delay: 0">About Us</p>
+					<p class="about-overlap-kicker" data-fade style="--delay: 0">Our Story</p>
 					<div class="about-overlap-foot">
 						<h2 id="about-title" data-fade style="--delay: 0.08">
-							<span>Design should</span>
-							<span class="about-emphasis">feel personal.</span>
+							<span>Drawn, then</span>
+							<span class="about-emphasis">built.</span>
 						</h2>
 						<p class="about-overlap-body" data-fade style="--delay: 0.26">
-							Every remodeling project begins with the people who live in the space. Thoughtful planning,
-							considered materials, and personal guidance make a remarkable home possible.
+							One team plans the kitchen, bath, or whole home, chooses the stone and cabinetry with you,
+							and stays through construction and the walkthrough.
 						</p>
-						<a class="hero-touch" href="#process" data-fade style="--delay: 0.4">
+						<a class="hero-touch" href={sitePath('/our-story')} data-fade style="--delay: 0.4">
 							<span>Learn more</span>
 							<span class="hero-touch-arrow" aria-hidden="true"></span>
 						</a>
@@ -99,6 +106,7 @@ const portfolioNext = portfolioSlides[1] ?? portfolioSlides[0];
 						width={aboutPhoto.image.width}
 						height={aboutPhoto.image.height}
 						alt={aboutPhoto.alt}
+						title={aboutPhoto.title}
 						style={`object-position: ${aboutPhoto.focus}`}
 						decoding="async"
 					/>
@@ -112,17 +120,27 @@ const portfolioNext = portfolioSlides[1] ?? portfolioSlides[0];
 					Thoughtfully designed. Beautifully remodeled.
 				</h2>
 				<p class="statement-experience">
-					With over 10 years of design and remodeling experience.
+					Over 10 years of experience designing and building North Texas homes, with one dedicated team.
 				</p>
 				<div>
 					<p class="statement-label">{statement.missionLabel}</p>
 					<p class="statement-mission">{statement.mission}</p>
 				</div>
+				<a class="hero-touch section-cta" href={sitePath('/inquire')}>
+					<span>Get in touch</span>
+					<span class="hero-touch-arrow" aria-hidden="true"></span>
+				</a>
 			</div>
 		</section>
 
 		<section class="editorial cover" id="services" aria-labelledby="services-label">
-			<p class="editorial-kicker" id="services-label" data-fade style="--delay: 0">What we do</p>
+			<div class="editorial-bar">
+				<h2 class="editorial-kicker" id="services-label" data-fade style="--delay: 0">What we do</h2>
+				<a class="hero-touch section-cta" href={sitePath('/what-we-do')} data-fade style="--delay: 0.08">
+					<span>What we do</span>
+					<span class="hero-touch-arrow" aria-hidden="true"></span>
+				</a>
+			</div>
 			<div class="editorial-list">
 				{
 					editorial.map((piece, index) => (
@@ -133,13 +151,16 @@ const portfolioNext = portfolioSlides[1] ?? portfolioSlides[0];
 									width={piece.image.width}
 									height={piece.image.height}
 									alt={piece.alt}
+									title={piece.title}
 									style={`object-position: ${piece.focus}`}
 									loading="lazy"
 									decoding="async"
 								/>
-								<h2 class="editorial-title">
-									<span>{piece.title}</span>
-								</h2>
+								<h3 class="editorial-title">
+									<a href={sitePath(piece.href)}>
+										<span>{piece.title}</span>
+									</a>
+								</h3>
 							</figure>
 						</article>
 					))
@@ -159,6 +180,7 @@ const portfolioNext = portfolioSlides[1] ?? portfolioSlides[0];
 						width={processPhoto.image.width}
 						height={processPhoto.image.height}
 						alt={processPhoto.alt}
+						title={processPhoto.title}
 						style={`object-position: ${processPhoto.focus}`}
 						decoding="async"
 					/>
@@ -179,7 +201,7 @@ const portfolioNext = portfolioSlides[1] ?? portfolioSlides[0];
 						<p><strong>{processClose.name}.</strong> {processClose.text}</p>
 						<span>{processClose.index}</span>
 					</div>
-					<a href="#inquire">
+					<a href={sitePath('/inquire')}>
 						{processClose.link}
 						<span aria-hidden="true">→</span>
 					</a>
@@ -189,7 +211,11 @@ const portfolioNext = portfolioSlides[1] ?? portfolioSlides[0];
 
 		<section class="portfolio cover" id="work" aria-labelledby="work-kicker">
 			<div class="portfolio-intro" data-slide>
-				<p class="eyebrow" id="work-kicker">Recent work</p>
+				<h2 class="eyebrow" id="work-kicker">Recent work</h2>
+				<a class="hero-touch section-cta" href={sitePath('/our-work')}>
+					<span>View more work</span>
+					<span class="hero-touch-arrow" aria-hidden="true"></span>
+				</a>
 			</div>
 			<div class="portfolio-board" data-portfolio tabindex="0">
 				<figure class="portfolio-main" data-slide style="--delay: 0.14s">
@@ -199,6 +225,7 @@ const portfolioNext = portfolioSlides[1] ?? portfolioSlides[0];
 						width={portfolioFirst.width}
 						height={portfolioFirst.height}
 						alt={portfolioFirst.alt}
+						title={portfolioFirst.caption}
 					/>
 				</figure>
 				<div class="portfolio-side" data-slide style="--delay: 0.28s">
@@ -264,12 +291,14 @@ const portfolioNext = portfolioSlides[1] ?? portfolioSlides[0];
 							data-slide="hold"
 							style={`--delay: ${index * 0.1}s`}
 							aria-expanded="false"
+							aria-label={`${material.title}. ${material.text}`}
 						>
 							<img
 								src={material.image.src}
 								width={material.image.width}
 								height={material.image.height}
-								alt=""
+								alt={material.alt}
+								title={material.title}
 								style={`object-position: ${material.focus}`}
 								decoding="async"
 							/>
@@ -287,21 +316,21 @@ const portfolioNext = portfolioSlides[1] ?? portfolioSlides[0];
 			<div class="investment-layout">
 				<div class="investment-copy">
 					<div class="investment-guide" data-fade style="--delay: 0">
-						<p class="eyebrow">Costs Guide</p>
+						<p class="eyebrow">Investment Guide</p>
 						<div class="investment-board">
 							<h2 id="investment-title">{investmentGuide.title}</h2>
 							<p class="investment-aside">{investmentGuide.text}</p>
 							{
 								investments.map((item) => (
 									<article>
-										<p class="kicker">{item.title}</p>
+										<h3 class="kicker">{item.title}</h3>
 										<p class="amount">{item.amount}</p>
 										<p>{item.note}</p>
 									</article>
 								))
 							}
 						</div>
-						<a class="hero-touch" href={sitePath('/costs-guide')}>
+						<a class="hero-touch" href={sitePath('/investment-guide')}>
 							<span>Learn more</span>
 							<span class="hero-touch-arrow" aria-hidden="true"></span>
 						</a>
@@ -313,9 +342,46 @@ const portfolioNext = portfolioSlides[1] ?? portfolioSlides[0];
 						width={investmentPhoto.image.width}
 						height={investmentPhoto.image.height}
 						alt={investmentPhoto.alt}
+						title={investmentPhoto.title}
 						decoding="async"
 					/>
 				</figure>
+			</div>
+		</section>
+
+		<section class="service-areas cover" id="service-areas" aria-labelledby="areas-title">
+			<div class="service-areas-inner" data-fade>
+				<div class="service-areas-head">
+					<div>
+						<p class="eyebrow">Service areas</p>
+						<h2 id="areas-title">Where the work is.</h2>
+						<p class="service-areas-lead">
+							Kitchens, bathrooms, and whole homes for the communities we serve.
+						</p>
+					</div>
+					<figure class="service-areas-map">
+						<img
+							src={serviceAreaMap.src}
+							width={serviceAreaMap.width}
+							height={serviceAreaMap.height}
+							alt="A map of Dallas–Fort Worth with markers for the communities Oak & Marble serves."
+							decoding="async"
+						/>
+					</figure>
+				</div>
+				<ul class="area-list">
+					{
+						serviceAreas.map((area) => (
+							<li>
+								<a href={sitePath(`/areas/${area.slug}`)}>{area.name}</a>
+							</li>
+						))
+					}
+				</ul>
+				<a class="hero-touch" href={sitePath('/areas')}>
+					<span>Where we work</span>
+					<span class="hero-touch-arrow" aria-hidden="true"></span>
+				</a>
 			</div>
 		</section>
 
@@ -327,43 +393,9 @@ const portfolioNext = portfolioSlides[1] ?? portfolioSlides[0];
 						<span>Discuss a</span>
 						<span>project.</span>
 					</h2>
-					<p>
-						A kitchen, a bathroom, or a larger remodeling of the rooms you live in. Share the place, the
-						timing, and what should stay.
-					</p>
+					<p>Tell us about your home, your timing and what you love about it.</p>
 				</div>
-				<form id="inquiry" class="inquiry" data-slide style="--delay: 0.18s" data-email={company.email} novalidate>
-					<div class="field">
-						<label for="name">Name</label>
-						<input id="name" name="name" type="text" autocomplete="name" required maxlength="80" />
-					</div>
-					<div class="inquiry-row">
-						<div class="field">
-							<label for="phone">Phone</label>
-							<input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" />
-						</div>
-						<div class="field">
-							<label for="email">Email</label>
-							<input id="email" name="email" type="email" autocomplete="email" required maxlength="120" />
-						</div>
-					</div>
-					<div class="field">
-						<label for="kind">Project</label>
-						<select id="kind" name="kind" required>
-							<option value="">Select one</option>
-							{projectTypes.map((type) => <option value={type}>{type}</option>)}
-						</select>
-					</div>
-					<div class="field">
-						<label for="message">Message</label>
-						<textarea id="message" name="message" required maxlength="2000"></textarea>
-					</div>
-					<button class="hero-touch inquiry-send" type="submit">
-						<span>Send request</span>
-						<span class="hero-touch-arrow" aria-hidden="true"></span>
-					</button>
-					<p class="form-note" id="form-note">This opens your email app with the message filled in.</p>
-				</form>
+				<InquiryForm />
 			</div>
 			<SiteFooter />
 		</section>
@@ -383,30 +415,6 @@ const portfolioNext = portfolioSlides[1] ?? portfolioSlides[0];
 </Base>
 
 <script>
-	const form = document.querySelector<HTMLFormElement>('#inquiry');
-	const note = document.querySelector('#form-note');
-
-	form?.addEventListener('submit', (event) => {
-		event.preventDefault();
-		if (!form.reportValidity()) return;
-
-		const data = new FormData(form);
-		const email = form.dataset.email ?? '';
-		const name = String(data.get('name') ?? '').trim();
-		const from = String(data.get('email') ?? '').trim();
-		const phone = String(data.get('phone') ?? '').trim();
-		const kind = String(data.get('kind') ?? '').trim();
-		const message = String(data.get('message') ?? '').trim();
-		const lines = [`Name: ${name}`, `Email: ${from}`];
-		if (phone) lines.push(`Phone: ${phone}`);
-		lines.push(`Project: ${kind}`, '', message);
-		const body = lines.join('\n');
-		const href = `mailto:${email}?subject=${encodeURIComponent(`Inquiry from ${name}`)}&body=${encodeURIComponent(body)}`;
-
-		if (note) note.textContent = 'Opening your email app…';
-		window.location.href = href;
-	});
-
 	const hero = document.querySelector<HTMLElement>('.hero');
 	const heroVeil = hero?.querySelector<HTMLElement>('[data-hero-veil]');
 	if (hero && heroVeil && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -461,6 +469,27 @@ const portfolioNext = portfolioSlides[1] ?? portfolioSlides[0];
 
 	const materialsPanel = document.querySelector<HTMLElement>('.materials');
 	const materialsNext = materialsPanel?.nextElementSibling;
+	const materialsPhone = window.matchMedia('(max-width: 699px)');
+
+	const fitMaterialsScreen = () => {
+		if (!materialsPanel) return;
+		if (!materialsPhone.matches) {
+			materialsPanel.style.removeProperty('height');
+			return;
+		}
+		const header = document.querySelector('.site-header')?.getBoundingClientRect().height ?? 0;
+		const visible = window.visualViewport?.height ?? 0;
+		const view = Math.max(visible, window.innerHeight || 0);
+		const next = `${Math.ceil(view - header)}px`;
+		if (materialsPanel.style.height !== next) materialsPanel.style.height = next;
+	};
+
+	if (materialsPanel) {
+		fitMaterialsScreen();
+		materialsPhone.addEventListener('change', fitMaterialsScreen);
+		window.addEventListener('resize', fitMaterialsScreen);
+		window.visualViewport?.addEventListener('resize', fitMaterialsScreen);
+	}
 
 	if (materialsPanel?.classList.contains('is-staged') && materialsNext instanceof HTMLElement) {
 		const paintMaterials = () => {
@@ -535,6 +564,7 @@ const portfolioNext = portfolioSlides[1] ?? portfolioSlides[0];
 				if (id !== token) return;
 				big.src = current.src;
 				big.alt = current.alt;
+				big.title = current.caption;
 				small.src = following.src;
 				room.textContent = current.room;
 				count.textContent = `${String(nextIndex + 1).padStart(2, '0')}/${total}`;

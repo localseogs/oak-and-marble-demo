@@ -1,0 +1,222 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import GuideFaqs from '../components/GuideFaqs.astro';
+import InquireSection from '../components/InquireSection.astro';
+import { company } from '../data/home';
+import {
+	investmentClose,
+	investmentFaqs,
+	investmentIntro,
+	openingMonth,
+	rooms,
+} from '../data/investment';
+import livingRoom from '../assets/images/work/living-room-tall-ceiling-cream-sectional.webp';
+import stoneNiche from '../assets/images/materials/travertine-stone-niche.webp';
+import quartzite from '../assets/images/materials/quartzite-slab.webp';
+import whiteOak from '../assets/images/materials/white-oak-drawer.webp';
+import { sitePath } from '../lib/site-path';
+
+const description = 'Planning ranges for kitchen remodeling and baths in Dallas–Fort Worth. Most kitchens and baths are Signature. Inquire for a complimentary consultation.';
+const sharedFaqs = investmentFaqs.filter((item) => !item.guide);
+const [budgetLead, ...budgetRest] = investmentClose.budget;
+const [kitchen, bath] = rooms;
+---
+
+<Base title={`Investment Guide — ${company.name}`} description={description}>
+	<SiteHeader current="investment-guide" />
+	<main id="content" class="investment-page edit-scroll">
+		<header class="edit-intro">
+			<h1 class="kicker">Investment Guide</h1>
+			{
+				investmentIntro.paragraphs.map((paragraph) => (
+					<p>{paragraph}</p>
+				))
+			}
+			<a class="hero-touch" href="#ranges">
+				<span>Explore the ranges</span>
+				<span class="hero-touch-arrow" aria-hidden="true"></span>
+			</a>
+		</header>
+
+		<section class="edit-feature" id="ranges">
+			<div class="edit-feature-copy">
+				<a class="edit-entry" href={sitePath(`/investment-guide/${kitchen.id}`)}>
+					<p class="kicker">{kitchen.kicker}</p>
+					<h2>{kitchen.title}</h2>
+					<p>{kitchen.previewNote}</p>
+					<p class="edit-amount">{kitchen.preview[0].amount}</p>
+					<span class="hero-touch">
+						<span>Read the guide</span>
+						<span class="hero-touch-arrow" aria-hidden="true"></span>
+					</span>
+				</a>
+			</div>
+			<figure class="edit-feature-photo">
+				<a href={sitePath(`/investment-guide/${kitchen.id}`)} aria-label={`${kitchen.title} Read the guide`}>
+					<img
+						src={kitchen.image.src}
+						width={kitchen.image.width}
+						height={kitchen.image.height}
+						alt={kitchen.alt}
+						title={kitchen.title}
+						style={`object-position: ${kitchen.focus}`}
+						decoding="async"
+					/>
+				</a>
+			</figure>
+		</section>
+
+		<section class="edit-feature is-flipped">
+			<div class="edit-feature-copy">
+				<a class="edit-entry" href={sitePath(`/investment-guide/${bath.id}`)}>
+					<p class="kicker">{bath.kicker}</p>
+					<h2>{bath.title}</h2>
+					<p>{bath.previewNote}</p>
+					<div class="edit-amounts">
+						{
+							bath.preview.map((item) => (
+								<p>
+									<span>{item.label}</span>
+									{item.amount}
+								</p>
+							))
+						}
+					</div>
+					<span class="hero-touch">
+						<span>Read the guide</span>
+						<span class="hero-touch-arrow" aria-hidden="true"></span>
+					</span>
+				</a>
+			</div>
+			<figure class="edit-feature-photo">
+				<a href={sitePath(`/investment-guide/${bath.id}`)} aria-label={`${bath.title} Read the guide`}>
+					<img
+						src={bath.image.src}
+						width={bath.image.width}
+						height={bath.image.height}
+						alt={bath.alt}
+						title={bath.title}
+						style={`object-position: ${bath.focus}`}
+						decoding="async"
+					/>
+				</a>
+			</figure>
+		</section>
+
+		<section class="edit-feature" aria-labelledby="whole-home-title">
+			<div class="edit-feature-copy">
+				<p class="kicker">Whole home</p>
+				<h2 id="whole-home-title">Quoted from the approved design.</h2>
+				<p>{investmentClose.wholeHome}</p>
+			</div>
+			<figure class="edit-feature-photo">
+				<img
+					src={livingRoom.src}
+					width={livingRoom.width}
+					height={livingRoom.height}
+					alt="A tall living room opening to a kitchen, with a cream sectional and a wall of windows."
+					decoding="async"
+				/>
+			</figure>
+		</section>
+
+		<section class="edit-copy" aria-labelledby="opening-title">
+			<p class="kicker">The first month</p>
+			<h2 id="opening-title">Your first 30 days with us.</h2>
+			<p>{openingMonth.lead}</p>
+			<ol class="edit-steps">
+				{
+					openingMonth.steps.map((step) => (
+						<li>
+							<span>{step.index}</span>
+							<h3>{step.name}</h3>
+							<p>{step.text}</p>
+						</li>
+					))
+				}
+			</ol>
+		</section>
+
+		<div class="edit-pair">
+			<figure>
+				<img
+					src={whiteOak.src}
+					width={whiteOak.width}
+					height={whiteOak.height}
+					alt="A light oak drawer front with a recessed pull and a stone countertop."
+					decoding="async"
+				/>
+			</figure>
+			<figure>
+				<img
+					src={quartzite.src}
+					width={quartzite.width}
+					height={quartzite.height}
+					alt="The corner of a polished quartzite slab with gray and cream movement."
+					decoding="async"
+				/>
+			</figure>
+		</div>
+
+		<section class="edit-split" aria-labelledby="budget-title">
+			<figure>
+				<img
+					src={stoneNiche.src}
+					width={stoneNiche.width}
+					height={stoneNiche.height}
+					alt="A warm travertine niche with a recessed shelf and soft light across the stone."
+					decoding="async"
+				/>
+			</figure>
+			<div>
+				<p class="kicker">The investment</p>
+				<h2 id="budget-title">Where your budget goes.</h2>
+				<p>{budgetLead}</p>
+				<a class="hero-touch" href="#included">
+					<span>See what's included</span>
+					<span class="hero-touch-arrow" aria-hidden="true"></span>
+				</a>
+			</div>
+		</section>
+
+		<section class="edit-copy" id="included">
+			{
+				budgetRest.map((paragraph) => (
+					<p>{paragraph}</p>
+				))
+			}
+			<h3 class="costs-subhead">How a planning range becomes a price</h3>
+			{
+				investmentClose.price.map((paragraph) => (
+					<p>{paragraph}</p>
+				))
+			}
+			<h3 class="costs-subhead">What you can count on</h3>
+			<ul class="costs-promises">
+				{
+					investmentClose.promises.map((item) => (
+						<li>{item}</li>
+					))
+				}
+			</ul>
+		</section>
+
+		<section class="edit-copy edit-faqs" aria-labelledby="faq-title">
+			<h2 id="faq-title">Questions we hear often.</h2>
+			<GuideFaqs items={sharedFaqs} />
+		</section>
+	</main>
+	<InquireSection />
+	<SiteFooter />
+</Base>
+
+<script>
+	import { sitePath } from '../lib/site-path';
+
+	const hash = window.location.hash.replace('#', '');
+	if (hash === 'kitchen' || hash === 'bath') {
+		window.location.replace(sitePath(`/investment-guide/${hash}`));
+	}
+</script>

@@ -1,6 +1,6 @@
 ---
 import { company } from '../data/home';
-import { isCurrent, sitePath } from '../lib/site-path';
+import { isCurrent, isInSection, sitePath } from '../lib/site-path';
 
 const year = new Date().getFullYear();
 ---
@@ -8,22 +8,31 @@ const year = new Date().getFullYear();
 <footer class="site-footer" data-slide style="--delay: 0.12s">
 	<div class="footer-layout">
 		<div class="footer-side">
-			<a href={sitePath('/#inquire')}>Contact us</a>
+			<a href={sitePath('/inquire')}>Contact us</a>
 			<a href={`mailto:${company.email}`}>{company.email}</a>
+			<p class="footer-place">
+				Based in Colleyville, TX
+				<span>Serving surrounding communities throughout the Dallas–Fort Worth area.</span>
+			</p>
 		</div>
 		<nav class="footer-links" aria-label="Footer">
-			<a href={sitePath('/#services')}>What We Do</a>
-			<a href={sitePath('/#about')}>Our Story</a>
-			<a href={sitePath('/#process')}>Our Process</a>
-			<a href={sitePath('/#work')}>Our Work</a>
-			<a href={sitePath('/costs-guide')} aria-current={isCurrent(Astro.url.pathname, '/costs-guide') ? 'page' : undefined}>Costs Guide</a>
-			<a href={sitePath('/#inquire')}>Inquire</a>
+			<a href={sitePath('/what-we-do')} aria-current={isCurrent(Astro.url.pathname, '/what-we-do') ? 'page' : undefined}>What We Do</a>
+			<a href={sitePath('/our-story')} aria-current={isCurrent(Astro.url.pathname, '/our-story') ? 'page' : undefined}>Our Story</a>
+			<a href={sitePath('/our-process')} aria-current={isCurrent(Astro.url.pathname, '/our-process') ? 'page' : undefined}>Our Process</a>
+			<a href={sitePath('/our-work')} aria-current={isCurrent(Astro.url.pathname, '/our-work') ? 'page' : undefined}>Our Work</a>
+			<a href={sitePath('/areas')} aria-current={isInSection(Astro.url.pathname, '/areas') ? 'page' : undefined}>Where We Work</a>
+			<a href={sitePath('/investment-guide')} aria-current={isInSection(Astro.url.pathname, '/investment-guide') ? 'page' : undefined}>Investment Guide</a>
+			<a href={sitePath('/inquire')} aria-current={isCurrent(Astro.url.pathname, '/inquire') ? 'page' : undefined}>Inquire</a>
 		</nav>
 		<a class="footer-top" href={sitePath('/')} aria-label="Back to start">
 			<span class="footer-top-arrow" aria-hidden="true"></span>
 		</a>
 	</div>
 	<p class="footer-note">Copyright {year} Oak &amp; Marble</p>
+	<nav class="footer-legal" aria-label="Policies">
+		<a href={sitePath('/privacy')} aria-current={isCurrent(Astro.url.pathname, '/privacy') ? 'page' : undefined}>Privacy</a>
+		<a href={sitePath('/terms')} aria-current={isCurrent(Astro.url.pathname, '/terms') ? 'page' : undefined}>Terms &amp; Conditions</a>
+	</nav>
 </footer>
 
 <script>

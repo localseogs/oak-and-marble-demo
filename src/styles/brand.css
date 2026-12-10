@@ -8,6 +8,8 @@
 	/* Titles use the same face as the body. */
 	--font-sans: 'Montserrat', 'Avenir Next', 'Segoe UI', sans-serif;
 	--font-display: var(--font-sans);
+	--page-title-size: 1.12rem;
+	--section-title-size: 0.82rem;
 	--wrap: min(1120px, calc(100% - 2.5rem));
 	color-scheme: light;
 }

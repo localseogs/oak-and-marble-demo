@@ -1,0 +1,363 @@
+<aside class="a11y">
+	<div class="a11y-guide" data-a11y-guide-bar hidden></div>
+	<button
+		class="a11y-open"
+		type="button"
+		aria-expanded="false"
+		aria-controls="a11y-panel"
+	>
+		<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+			<circle cx="12" cy="4.8" r="1.7" fill="currentColor"></circle>
+			<path
+				d="M4.2 9.1h15.6M12 9.1v4.4M12 13.5l-3.5 6.1M12 13.5l3.5 6.1"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.7"
+				stroke-linecap="round"></path>
+		</svg>
+		<span class="visually-hidden">Accessibility options</span>
+	</button>
+	<div
+		id="a11y-panel"
+		class="a11y-panel"
+		role="dialog"
+		aria-modal="false"
+		aria-labelledby="a11y-title"
+		tabindex="-1"
+		hidden
+	>
+		<div class="a11y-head">
+			<h2 id="a11y-title">Accessibility</h2>
+			<button class="a11y-close" type="button" data-a11y-close>
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+					<path
+						d="M6 6l12 12M18 6L6 18"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.7"
+						stroke-linecap="round"></path>
+				</svg>
+				<span class="visually-hidden">Close accessibility options</span>
+			</button>
+		</div>
+		<p class="a11y-intro">These choices stay in this browser.</p>
+		<fieldset>
+			<legend>Text size</legend>
+			<div class="a11y-text">
+				<button type="button" data-a11y-text="-1">Smaller</button>
+				<button type="button" data-a11y-text="0" aria-pressed="true">Default</button>
+				<button type="button" data-a11y-text="1">Larger</button>
+			</div>
+			<p class="a11y-size" data-a11y-size>100%</p>
+		</fieldset>
+		<fieldset>
+			<legend>Contrast</legend>
+			<div class="a11y-choices">
+				<label class="a11y-choice">
+					<input type="radio" name="a11y-contrast" value="default" checked />
+					<span>Default</span>
+				</label>
+				<label class="a11y-choice">
+					<input type="radio" name="a11y-contrast" value="high" />
+					<span>High contrast</span>
+				</label>
+				<label class="a11y-choice">
+					<input type="radio" name="a11y-contrast" value="dark" />
+					<span>Dark contrast</span>
+				</label>
+			</div>
+		</fieldset>
+		<fieldset>
+			<legend>Reading</legend>
+			<div class="a11y-checks">
+				<label class="a11y-check">
+					<input type="checkbox" data-a11y-flag="links" />
+					<span>Highlight links</span>
+				</label>
+				<label class="a11y-check">
+					<input type="checkbox" data-a11y-flag="font" />
+					<span>Readable font</span>
+				</label>
+				<label class="a11y-check">
+					<input type="checkbox" data-a11y-flag="spacing" />
+					<span>Text spacing</span>
+				</label>
+				<label class="a11y-check">
+					<input type="checkbox" data-a11y-flag="guide" />
+					<span>Reading guide</span>
+				</label>
+				<label class="a11y-check">
+					<input type="checkbox" data-a11y-flag="focus" />
+					<span>Stronger focus</span>
+				</label>
+				<label class="a11y-check">
+					<input type="checkbox" data-a11y-flag="motion" aria-describedby="a11y-motion-note" />
+					<span>Reduce motion</span>
+				</label>
+			</div>
+			<p class="a11y-note" id="a11y-motion-note">Turns off movement that is not needed to use the site.</p>
+		</fieldset>
+		<button class="a11y-reset" type="button" data-a11y-reset>Reset all settings</button>
+		<button class="a11y-hide" type="button" data-a11y-hide>Hide</button>
+		<p class="visually-hidden" data-a11y-live aria-live="polite"></p>
+	</div>
+</aside>
+
+<script>
+	const KEY = 'oak-a11y';
+	const SIZES = ['87.5%', '93.75%', '100%', '112.5%', '125%', '150%', '175%', '200%'];
+	const root = document.documentElement;
+	const aside = document.querySelector('.a11y');
+	const openBtn = aside?.querySelector<HTMLButtonElement>('.a11y-open');
+	const panel = document.getElementById('a11y-panel');
+	const closeBtn = aside?.querySelector<HTMLButtonElement>('[data-a11y-close]');
+	const sizeNode = aside?.querySelector<HTMLElement>('[data-a11y-size]');
+	const live = aside?.querySelector<HTMLElement>('[data-a11y-live]');
+	const motionNote = document.getElementById('a11y-motion-note');
+	const guideBar = document.querySelector<HTMLElement>('[data-a11y-guide-bar]');
+	const textButtons = aside?.querySelectorAll<HTMLButtonElement>('[data-a11y-text]') ?? [];
+	const contrastInputs = aside?.querySelectorAll<HTMLInputElement>('input[name="a11y-contrast"]') ?? [];
+	const flagInputs = aside?.querySelectorAll<HTMLInputElement>('[data-a11y-flag]') ?? [];
+	const resetBtn = aside?.querySelector<HTMLButtonElement>('[data-a11y-reset]');
+	const hideBtn = aside?.querySelector<HTMLButtonElement>('[data-a11y-hide]');
+	const systemReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	type Prefs = {
+		text?: number;
+		contrast?: 'high' | 'dark';
+		links?: boolean;
+		font?: boolean;
+		spacing?: boolean;
+		guide?: boolean;
+		focus?: boolean;
+		motion?: 'reduce';
+		hidden?: boolean;
+	};
+
+	function load(): Prefs {
+		try {
+			const parsed = JSON.parse(localStorage.getItem(KEY) || '{}');
+			return parsed && typeof parsed === 'object' ? parsed : {};
+		} catch {
+			return {};
+		}
+	}
+
+	function save(prefs: Prefs) {
+		try {
+			if (Object.keys(prefs).length === 0) localStorage.removeItem(KEY);
+			else localStorage.setItem(KEY, JSON.stringify(prefs));
+		} catch {
+			/* Storage can be blocked. The choice still applies on this page. */
+		}
+	}
+
+	function stepOf(prefs: Prefs) {
+		const step = Number(prefs.text ?? 0);
+		if (!Number.isFinite(step)) return 0;
+		return Math.max(-2, Math.min(5, step));
+	}
+
+	function reduced(prefs: Prefs) {
+		return systemReduce || prefs.motion === 'reduce';
+	}
+
+	function apply(prefs: Prefs, fromUser = false) {
+		const step = stepOf(prefs);
+		if (step === 0) root.removeAttribute('data-a11y-text');
+		else root.setAttribute('data-a11y-text', String(step));
+
+		if (prefs.contrast === 'high' || prefs.contrast === 'dark') {
+			root.setAttribute('data-a11y-contrast', prefs.contrast);
+		} else root.removeAttribute('data-a11y-contrast');
+
+		root.toggleAttribute('data-a11y-links', Boolean(prefs.links));
+		root.toggleAttribute('data-a11y-font', Boolean(prefs.font));
+		root.toggleAttribute('data-a11y-spacing', Boolean(prefs.spacing));
+		root.toggleAttribute('data-a11y-focus', Boolean(prefs.focus));
+		root.toggleAttribute('data-a11y-guide', Boolean(prefs.guide));
+		root.classList.toggle('a11y-reflow', step > 0 || Boolean(prefs.spacing));
+		if (prefs.hidden) root.setAttribute('data-a11y-widget', 'hidden');
+		else root.removeAttribute('data-a11y-widget');
+
+		if (reduced(prefs)) {
+			root.setAttribute('data-a11y-motion', 'reduce');
+			root.classList.remove('motion');
+		} else {
+			root.removeAttribute('data-a11y-motion');
+			if (fromUser) {
+				document.querySelectorAll('[data-slide], [data-wipe]').forEach((el) => {
+					el.classList.add('is-in', 'is-settled');
+				});
+			}
+			root.classList.add('motion');
+		}
+
+		setGuide(Boolean(prefs.guide));
+	}
+
+	function sync(prefs: Prefs) {
+		const step = stepOf(prefs);
+		textButtons.forEach((button) => {
+			const action = button.dataset.a11yText;
+			if (action === '0') button.setAttribute('aria-pressed', step === 0 ? 'true' : 'false');
+			if (action === '-1') button.disabled = step <= -2;
+			if (action === '1') button.disabled = step >= 5;
+		});
+		if (sizeNode) sizeNode.textContent = SIZES[step + 2] ?? '100%';
+
+		const contrast = prefs.contrast === 'high' || prefs.contrast === 'dark' ? prefs.contrast : 'default';
+		contrastInputs.forEach((input) => {
+			input.checked = input.value === contrast;
+		});
+
+		flagInputs.forEach((input) => {
+			const flag = input.dataset.a11yFlag;
+			if (flag === 'motion') input.checked = reduced(prefs);
+			else input.checked = Boolean(prefs[flag as keyof Prefs]);
+		});
+
+		if (motionNote) {
+			motionNote.textContent = systemReduce
+				? 'On, because your device asks for less motion.'
+				: 'Turns off movement that is not needed to use the site.';
+		}
+	}
+
+	function say(message: string) {
+		if (!live) return;
+		live.textContent = '';
+		window.setTimeout(() => {
+			live.textContent = message;
+		}, 30);
+	}
+
+	let guideListening = false;
+
+	function moveGuide(event: PointerEvent) {
+		if (!guideBar || event.pointerType === 'touch') return;
+		guideBar.hidden = false;
+		guideBar.style.transform = `translateY(${event.clientY}px)`;
+	}
+
+	function setGuide(on: boolean) {
+		if (on && !guideListening) {
+			document.addEventListener('pointermove', moveGuide);
+			guideListening = true;
+		}
+		if (!on && guideListening) {
+			document.removeEventListener('pointermove', moveGuide);
+			guideListening = false;
+			if (guideBar) guideBar.hidden = true;
+		}
+	}
+
+	let prefs = load();
+	apply(prefs);
+	sync(prefs);
+
+	function openPanel() {
+		if (!panel || !openBtn) return;
+		panel.hidden = false;
+		openBtn.setAttribute('aria-expanded', 'true');
+		panel.focus({ preventScroll: true });
+	}
+
+	function closePanel(restore: boolean) {
+		if (!panel || !openBtn || panel.hidden) return;
+		panel.hidden = true;
+		openBtn.setAttribute('aria-expanded', 'false');
+		if (restore) openBtn.focus({ preventScroll: true });
+	}
+
+	openBtn?.addEventListener('click', () => {
+		if (panel?.hidden) openPanel();
+		else closePanel(false);
+	});
+
+	closeBtn?.addEventListener('click', () => closePanel(true));
+
+	document.addEventListener(
+		'keydown',
+		(event) => {
+			if (event.key !== 'Escape' || panel?.hidden) return;
+			event.stopPropagation();
+			closePanel(true);
+		},
+		true,
+	);
+
+	document.addEventListener('pointerdown', (event) => {
+		if (!panel || panel.hidden || !aside) return;
+		if (event.target instanceof Node && aside.contains(event.target)) return;
+		closePanel(false);
+	});
+
+	textButtons.forEach((button) => {
+		button.addEventListener('click', () => {
+			const action = button.dataset.a11yText;
+			let step = stepOf(prefs);
+			if (action === '0') step = 0;
+			if (action === '-1') step -= 1;
+			if (action === '1') step += 1;
+			step = Math.max(-2, Math.min(5, step));
+			if (step === 0) delete prefs.text;
+			else prefs.text = step;
+			save(prefs);
+			apply(prefs, true);
+			sync(prefs);
+			say(`Text size ${SIZES[step + 2]}`);
+		});
+	});
+
+	contrastInputs.forEach((input) => {
+		input.addEventListener('change', () => {
+			if (!input.checked) return;
+			if (input.value === 'high' || input.value === 'dark') prefs.contrast = input.value;
+			else delete prefs.contrast;
+			save(prefs);
+			apply(prefs, true);
+			sync(prefs);
+		});
+	});
+
+	flagInputs.forEach((input) => {
+		input.addEventListener('change', () => {
+			const flag = input.dataset.a11yFlag;
+			if (flag === 'motion') {
+				if (systemReduce) {
+					input.checked = true;
+					return;
+				}
+				if (input.checked) prefs.motion = 'reduce';
+				else delete prefs.motion;
+			} else if (flag === 'links' || flag === 'font' || flag === 'spacing' || flag === 'guide' || flag === 'focus') {
+				if (input.checked) prefs[flag] = true;
+				else delete prefs[flag];
+			}
+			save(prefs);
+			apply(prefs, true);
+			sync(prefs);
+		});
+	});
+
+	resetBtn?.addEventListener('click', () => {
+		prefs = {};
+		save(prefs);
+		apply(prefs, true);
+		sync(prefs);
+		say('Accessibility settings reset');
+	});
+
+	hideBtn?.addEventListener('click', () => {
+		closePanel(false);
+		prefs.hidden = true;
+		save(prefs);
+		apply(prefs);
+		const main = document.getElementById('content');
+		if (main) {
+			main.setAttribute('tabindex', '-1');
+			main.focus({ preventScroll: true });
+		}
+	});
+</script>

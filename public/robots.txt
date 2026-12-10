@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://localseogs.github.io/oak-and-marble-demo/sitemap.xml

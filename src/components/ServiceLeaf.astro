@@ -1,0 +1,188 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import { company, investmentGuide, services } from '../data/home';
+import { investmentClose, planningSummary, rooms } from '../data/investment';
+import { serviceGalleries } from '../data/work';
+import InquireSection from './InquireSection.astro';
+import { sitePath } from '../lib/site-path';
+
+interface Props {
+	service: (typeof services)[number];
+}
+
+const { service } = Astro.props;
+const descriptions: Record<string, string> = {
+	kitchen:
+		'Kitchen remodeling in Dallas–Fort Worth, with layout, cabinetry, and stone designed as one room. Inquire for a complimentary consultation.',
+	bathroom:
+		'Bathroom remodeling in Dallas–Fort Worth, drawn and built as one room. Kitchen remodeling is the primary work. Start with a complimentary consultation.',
+	'whole-home':
+		'Whole-home remodeling in Colleyville, Southlake, the Park Cities, and Dallas–Fort Worth. Kitchen remodeling is the primary work. Inquire to begin.',
+};
+const description = descriptions[service.slug] ?? `${service.text} Inquire for a complimentary consultation.`;
+
+const gallery = serviceGalleries[service.slug as keyof typeof serviceGalleries];
+if (!gallery || gallery.length < 7) throw new Error(`Service gallery is too short: ${service.slug}`);
+
+const bathGuide = rooms.find((room) => room.id === 'bath');
+const kitchenGuide = rooms.find((room) => room.id === 'kitchen');
+if (!bathGuide || !kitchenGuide) throw new Error('Investment guide is missing a room.');
+
+const investmentDetail =
+	service.slug === 'kitchen'
+		? `The kitchen planning range is ${planningSummary.kitchen}. ${kitchenGuide.previewNote}`
+		: service.slug === 'bathroom'
+			? `The primary bath planning range is ${planningSummary.primaryBath}. A guest bath is ${planningSummary.guestBath}. ${bathGuide.previewNote}`
+			: investmentClose.wholeHome;
+
+const bandLines: Record<string, string> = {
+	kitchen: 'The room the house gathers around.',
+	bathroom: 'A room for the start and the end of the day.',
+	'whole-home': 'Every room, still one home.',
+};
+const bandLine = bandLines[service.slug];
+if (!bandLine) throw new Error(`Service page is missing its opening line: ${service.slug}`);
+
+const notes = [
+	{ photo: gallery[2], text: service.text },
+	{ photo: gallery[3], text: service.points[0] },
+	{ photo: gallery[4], text: service.points[1] },
+	{ photo: gallery[5], text: service.points[2] },
+];
+
+const moreServices = ['kitchen', 'whole-home', 'bathroom'].flatMap((slug) => {
+	if (slug === service.slug) return [];
+	const item = services.find((entry) => entry.slug === slug);
+	return item ? [item] : [];
+});
+---
+
+<Base title={`${service.title} — ${company.name}`} description={description}>
+	<SiteHeader current="what-we-do" />
+	<main id="content" class="service-essay">
+		<header class="service-open">
+						<h1 id="service-title" class="kicker">{service.title}</h1>
+					</header>
+					<figure class="service-band">
+						<img
+							src={gallery[0].image.src}
+							width={gallery[0].image.width}
+							height={gallery[0].image.height}
+							alt={gallery[0].alt}
+							title={gallery[0].title}
+							style={`object-position: ${gallery[0].focus}`}
+							fetchpriority="high"
+							decoding="async"
+						/>
+						<figcaption>{bandLine}</figcaption>
+					</figure>
+					<section class="service-split" aria-label="The work">
+						<div class="service-split-copy" data-slide>
+							<p class="leaf-lead">
+								Oak &amp; Marble designs and remodels kitchens, bathrooms, and whole homes for people in {company.serviceArea}. Cabinetry belongs inside that remodeling. We do not build new houses, take on
+								general contracting apart from a remodeling project, or make cabinetry on its own.
+							</p>
+						</div>
+						<figure class="service-split-photo">
+							<img
+								src={gallery[1].image.src}
+								width={gallery[1].image.width}
+								height={gallery[1].image.height}
+								alt={gallery[1].alt}
+								title={gallery[1].title}
+								style={`object-position: ${gallery[1].focus}`}
+								loading="lazy"
+								decoding="async"
+							/>
+						</figure>
+					</section>
+					<div class="service-notes">
+						{notes.slice(0, 2).map((item) => (
+							<figure>
+								<img
+									src={item.photo.image.src}
+									width={item.photo.image.width}
+									height={item.photo.image.height}
+									alt={item.photo.alt}
+									title={item.photo.title}
+									style={`object-position: ${item.photo.focus}`}
+									loading="lazy"
+									decoding="async"
+								/>
+								<figcaption>{item.text}</figcaption>
+							</figure>
+						))}
+					</div>
+					<div class="service-notes is-flipped">
+						{notes.slice(2).map((item) => (
+							<figure>
+								<img
+									src={item.photo.image.src}
+									width={item.photo.image.width}
+									height={item.photo.image.height}
+									alt={item.photo.alt}
+									title={item.photo.title}
+									style={`object-position: ${item.photo.focus}`}
+									loading="lazy"
+									decoding="async"
+								/>
+								<figcaption>{item.text}</figcaption>
+							</figure>
+						))}
+					</div>
+					<section class="service-split" aria-labelledby="service-investment">
+						<div class="service-split-copy" data-slide>
+							<p class="kicker">Investment guide</p>
+							<h2 id="service-investment">{investmentGuide.title}</h2>
+							<p class="leaf-lead">{investmentGuide.text}</p>
+							<p class="leaf-lead">{investmentDetail}</p>
+							<a class="hero-touch leaf-link" href={sitePath(service.investment)}>
+								<span>Investment guide</span>
+								<span class="hero-touch-arrow" aria-hidden="true"></span>
+							</a>
+						</div>
+						<figure class="service-split-photo">
+							<img
+								src={gallery[6].image.src}
+								width={gallery[6].image.width}
+								height={gallery[6].image.height}
+								alt={gallery[6].alt}
+								title={gallery[6].title}
+								style={`object-position: ${gallery[6].focus}`}
+								loading="lazy"
+								decoding="async"
+							/>
+						</figure>
+					</section>
+					<section class="service-more" aria-labelledby="more-services">
+						<h2 id="more-services" class="kicker">View more services</h2>
+						<ul>
+							{
+								moreServices.map((item, index) => (
+												<li>
+													<a class:list={['service-tile', index % 2 === 1 && 'is-end']} href={sitePath(item.href)}>
+														<span class="service-tile-media">
+															<img
+																src={item.image.src}
+																width={item.image.width}
+																height={item.image.height}
+																alt={item.alt}
+																title={item.title}
+																style={`object-position: ${item.focus}`}
+																loading="lazy"
+																decoding="async"
+															/>
+														</span>
+														<h3 class="service-tile-title">{item.title}</h3>
+													</a>
+												</li>
+								))
+							}
+						</ul>
+					</section>
+	</main>
+	<InquireSection />
+	<SiteFooter />
+</Base>

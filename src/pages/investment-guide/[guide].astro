@@ -1,0 +1,100 @@
+---
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import InvestmentGuideRoom from '../../components/InvestmentGuideRoom.astro';
+import GuideFaqs from '../../components/GuideFaqs.astro';
+import InquireSection from '../../components/InquireSection.astro';
+import { company } from '../../data/home';
+import {
+	investmentClose,
+	investmentFaqs,
+	rooms,
+	type GuideId,
+	type RoomGuide,
+} from '../../data/investment';
+import { serviceGalleries } from '../../data/work';
+import { sitePath } from '../../lib/site-path';
+
+export function getStaticPaths() {
+	return rooms.map((room) => ({
+		params: { guide: room.id },
+	}));
+}
+
+const guide = Astro.params.guide;
+const room = rooms.find((item) => item.id === guide);
+if (!room) {
+	throw new Error(`Unknown investment guide: ${guide}`);
+}
+
+const other = rooms.find((item) => item.id !== room.id) as RoomGuide;
+const nextName = other.id === 'kitchen' ? 'Kitchen' : 'Bathroom';
+const gallery = serviceGalleries[room.id === 'kitchen' ? 'kitchen' : 'bathroom'];
+const breakPhotos = room.id === 'kitchen' ? [gallery[3], gallery[6]] : [gallery[1], gallery[4]];
+const faqs = investmentFaqs.filter((item) => !item.guide || item.guide === (room.id as GuideId));
+const description =
+	room.id === 'kitchen'
+		? `Kitchen remodeling ranges in Dallas–Fort Worth, from Compact to Gathering. Most kitchens are Signature. Inquire for a complimentary consultation.`
+		: `Bathroom remodeling ranges in Dallas–Fort Worth for primary and guest baths. Kitchen remodeling is the primary work. Start with a complimentary consultation.`;
+const pageTitle =
+	room.id === 'kitchen'
+		? `Kitchen Investment Guide — ${company.name}`
+		: `Bathroom Investment Guide — ${company.name}`;
+---
+
+<Base title={pageTitle} description={description}>
+	<SiteHeader current="investment-guide" />
+	<main id="content" class="investment-page edit-scroll">
+		<InvestmentGuideRoom room={room} pauses={[breakPhotos[0], breakPhotos[1]]} />
+
+		<section class="edit-copy" aria-labelledby="price-title">
+			<p class="kicker">The investment</p>
+			<h2 id="price-title">How a planning range becomes a price</h2>
+			{investmentClose.price.map((paragraph) => <p>{paragraph}</p>)}
+			<p>
+				<a href={sitePath('/investment-guide')}>The Investment Guide</a> also covers the first 30 days, where a budget goes, and whole-home remodeling.
+			</p>
+			<a class="hero-touch" href={sitePath('/inquire')}>
+				<span>Get in touch</span>
+				<span class="hero-touch-arrow" aria-hidden="true"></span>
+			</a>
+		</section>
+
+		<section class="edit-copy edit-faqs" aria-labelledby="faq-title">
+			<p class="kicker">Questions</p>
+			<h2 id="faq-title">Questions we hear often.</h2>
+			<GuideFaqs items={faqs} />
+			<a class="hero-touch" href={sitePath('/inquire')}>
+				<span>Get in touch</span>
+				<span class="hero-touch-arrow" aria-hidden="true"></span>
+			</a>
+		</section>
+
+		<a class="guide-next" href={sitePath(`/investment-guide/${other.id}`)}>
+			<span class="guide-next-copy">
+				<span class="kicker">Next</span>
+				<h2 class="guide-next-title" id="next-guide-title">
+					Explore our {nextName}{' '}
+					<span class="guide-next-end">
+						Guide
+						<span class="hero-touch-arrow" aria-hidden="true"></span>
+					</span>
+				</h2>
+			</span>
+			<span class="guide-next-media">
+				<img
+					src={other.image.src}
+					width={other.image.width}
+					height={other.image.height}
+					alt=""
+					style={`object-position: ${other.focus}`}
+					loading="lazy"
+					decoding="async"
+				/>
+			</span>
+		</a>
+	</main>
+	<InquireSection />
+	<SiteFooter />
+</Base>
