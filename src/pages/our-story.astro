@@ -328,6 +328,8 @@ const chapters = [
 
 	if (stage && panels.length > 1) {
 		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const phone = window.matchMedia('(max-width: 860px)');
+		const flowing = () => phone.matches;
 		const tracks = panels.map((panel) => panel.querySelector<HTMLElement>('[data-story-track]'));
 		let current = 0;
 		let ranges: { overflow: number; travel: number }[] = [];
@@ -377,7 +379,19 @@ const chapters = [
 			}
 		});
 
+		const clearTracks = () => {
+			tracks.forEach((track) => {
+				if (track) track.style.transform = '';
+			});
+		};
+
 		const measure = () => {
+			if (flowing()) {
+				ranges = [];
+				stage.style.height = '';
+				clearTracks();
+				return;
+			}
 			ranges = panels.map((panel, index) => {
 				const track = tracks[index];
 				const styles = getComputedStyle(panel);
@@ -400,7 +414,20 @@ const chapters = [
 			});
 		};
 
+		const spy = () => {
+			const marker = window.scrollY + 96;
+			let index = 0;
+			panels.forEach((panel, panelIndex) => {
+				if (panel.offsetTop <= marker) index = panelIndex;
+			});
+			setActive(index);
+		};
+
 		const read = () => {
+			if (flowing()) {
+				spy();
+				return;
+			}
 			const distance = Math.max(1, stage.offsetHeight - window.innerHeight);
 			const scrolled = Math.min(distance, Math.max(0, window.scrollY - stage.offsetTop));
 			const cursor = (scrolled / distance) * total;
@@ -421,6 +448,10 @@ const chapters = [
 
 		tabs.forEach((tab, index) => {
 			tab.addEventListener('click', () => {
+				if (flowing()) {
+					panels[index]?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+					return;
+				}
 				const distance = Math.max(1, stage.offsetHeight - window.innerHeight);
 				let start = 0;
 				for (let i = 0; i < index; i++) start += ranges[i]?.travel ?? 0;

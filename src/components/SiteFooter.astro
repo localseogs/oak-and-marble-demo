@@ -24,7 +24,7 @@ const year = new Date().getFullYear();
 			<a href={sitePath('/investment-guide')} aria-current={isInSection(Astro.url.pathname, '/investment-guide') ? 'page' : undefined}>Investment Guide</a>
 			<a href={sitePath('/inquire')} aria-current={isCurrent(Astro.url.pathname, '/inquire') ? 'page' : undefined}>Inquire</a>
 		</nav>
-		<a class="footer-top" href={sitePath('/')} aria-label="Back to start">
+		<a class="footer-top" href="#content" aria-label="Back to top">
 			<span class="footer-top-arrow" aria-hidden="true"></span>
 		</a>
 	</div>
@@ -36,12 +36,9 @@ const year = new Date().getFullYear();
 </footer>
 
 <script>
-	import { isCurrent } from '../lib/site-path';
-
 	const toTop = document.querySelector('.footer-top');
 
 	toTop?.addEventListener('click', (event) => {
-		if (!isCurrent(window.location.pathname, '/')) return;
 		event.preventDefault();
 		window.scrollTo({ top: 0, behavior: 'auto' });
 	});

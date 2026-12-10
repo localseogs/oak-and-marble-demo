@@ -14,7 +14,7 @@ const onInvestmentGuide = isInSection(Astro.url.pathname, '/investment-guide');
 const onInvestmentHub = isCurrent(Astro.url.pathname, '/investment-guide');
 const onServicesHub = isCurrent(Astro.url.pathname, '/what-we-do');
 const onServices = onServicesHub || services.some((service) => isCurrent(Astro.url.pathname, service.href));
-const serviceLinks = ['kitchen', 'whole-home', 'bathroom'].flatMap((slug) => {
+const serviceLinks = ['kitchen', 'bathroom', 'whole-home'].flatMap((slug) => {
 	const service = services.find((item) => item.slug === slug);
 	return service ? [service] : [];
 });
@@ -52,6 +52,9 @@ const serviceLinks = ['kitchen', 'whole-home', 'bathroom'].flatMap((slug) => {
 					>
 						What We Do
 					</a>
+					<button class="nav-item-toggle" type="button" aria-expanded="false" aria-controls="services-menu">
+						<span class="visually-hidden">Show What We Do pages</span>
+					</button>
 					<div id="services-menu" class="nav-drop">
 						{
 							serviceLinks.map((service) => (
@@ -77,6 +80,9 @@ const serviceLinks = ['kitchen', 'whole-home', 'bathroom'].flatMap((slug) => {
 					>
 						Investment Guide
 					</a>
+					<button class="nav-item-toggle" type="button" aria-expanded="false" aria-controls="guide-menu">
+						<span class="visually-hidden">Show Investment Guide pages</span>
+					</button>
 					<div id="guide-menu" class="nav-drop">
 						{
 							rooms.map((room) => (
@@ -101,14 +107,35 @@ const serviceLinks = ['kitchen', 'whole-home', 'bathroom'].flatMap((slug) => {
 	const nav = document.querySelector('#site-nav');
 	const desktop = window.matchMedia('(min-width: 960px)');
 
+	function closeDrops() {
+		nav?.querySelectorAll('.nav-item.is-open').forEach((item) => {
+			item.classList.remove('is-open');
+			item.querySelector('.nav-item-toggle')?.setAttribute('aria-expanded', 'false');
+		});
+	}
+
 	function setOpen(open: boolean) {
 		nav?.classList.toggle('is-open', open);
 		toggle?.setAttribute('aria-expanded', String(open));
+		if (!open) closeDrops();
 	}
 
 	toggle?.addEventListener('click', () => {
 		const open = toggle.getAttribute('aria-expanded') === 'true';
 		setOpen(!open);
+	});
+
+	nav?.querySelectorAll('.nav-item-toggle').forEach((button) => {
+		button.addEventListener('click', () => {
+			const item = button.closest('.nav-item');
+			if (!item) return;
+			const open = item.classList.contains('is-open');
+			closeDrops();
+			if (!open) {
+				item.classList.add('is-open');
+				button.setAttribute('aria-expanded', 'true');
+			}
+		});
 	});
 
 	nav?.querySelectorAll('a').forEach((link) => {

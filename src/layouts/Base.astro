@@ -59,8 +59,20 @@ const structuredData = {
 			(function () {
 				var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
 				var reload = !!(nav && nav.type === 'reload');
+				var phone = window.matchMedia('(max-width: 959px)').matches;
+				var here = location.pathname + location.search;
+				var seen = '';
+				try {
+					seen = sessionStorage.getItem('oak-page') || '';
+				} catch (e) {
+					seen = '';
+				}
+				try {
+					sessionStorage.setItem('oak-page', here);
+				} catch (e) {}
+				var showLoader = !phone || seen !== here;
 
-				if (reload) {
+				if (reload && showLoader) {
 					if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 					if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 					var pin = function () {
@@ -76,7 +88,11 @@ const structuredData = {
 					});
 				}
 
-				document.documentElement.classList.add('is-loading');
+				if (!showLoader) {
+					document.documentElement.classList.add('is-returning');
+				} else {
+					document.documentElement.classList.add('is-loading');
+				}
 				var a11y = {};
 				try {
 					a11y = JSON.parse(localStorage.getItem('oak-a11y') || '{}') || {};
@@ -104,6 +120,8 @@ const structuredData = {
 				} else {
 					root.classList.add('motion');
 				}
+
+				if (!showLoader) return;
 
 				var blockScroll = function (event) {
 					event.preventDefault();
@@ -165,7 +183,8 @@ const structuredData = {
 			(function () {
 				var loader = document.querySelector('[data-loader]');
 				var bar = document.querySelector('[data-loader-bar]');
-				if (!loader || !bar) {
+				if (!loader || !bar || !document.documentElement.classList.contains('is-loading')) {
+					if (loader) loader.remove();
 					window.dispatchEvent(new Event('oak-loader-done'));
 					return;
 				}

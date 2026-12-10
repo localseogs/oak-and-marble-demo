@@ -21,6 +21,8 @@ jobs:
         with:
           node-version: 22
           package-manager: npm
+        env:
+          PUBLIC_MAPTILER_API_KEY: ${{ secrets.PUBLIC_MAPTILER_API_KEY }}
 
   deploy:
     needs: build

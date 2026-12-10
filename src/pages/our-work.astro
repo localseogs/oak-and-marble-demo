@@ -260,7 +260,8 @@ const first = photos[0];
 		probe.classList.remove('is-offstage');
 		const gap = Number.parseFloat(getComputedStyle(index).columnGap) || 0;
 		const slot = probe.offsetWidth + gap;
-		const size = Math.max(1, Math.floor((index.clientWidth + gap) / Math.max(slot, 1)));
+		const size =
+			window.innerWidth < 900 ? 6 : Math.max(1, Math.floor((index.clientWidth + gap) / Math.max(slot, 1)));
 		const start = Math.floor(cursor / size) * size;
 		visible.forEach((item, position) => {
 			item.classList.toggle('is-offstage', position < start || position >= start + size);
