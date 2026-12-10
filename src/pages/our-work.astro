@@ -335,17 +335,33 @@ const first = photos[0];
 			const styles = getComputedStyle(el);
 			return el.offsetHeight + (parseFloat(styles.marginTop) || 0) + (parseFloat(styles.marginBottom) || 0);
 		};
-		let chrome = block(document.querySelector('.work-title')) + block(document.querySelector('.work-filters')) + block(caption) + block(index) + block(pager);
+		const captionSlot = isWide ? block(caption) : 44;
+		let chrome = block(document.querySelector('.work-title')) + block(document.querySelector('.work-filters')) + captionSlot + block(index) + block(pager);
 		if (!isWide) {
 			chrome += block(document.querySelector('.work-aside')) + block(document.querySelector('.work-aside-end'));
 		}
 		const available = Math.max(120, stageEl.clientHeight - chrome);
 		const ratio = (photo.naturalWidth || photo.width || 3) / (photo.naturalHeight || photo.height || 2);
+		if (!isWide) {
+			const contentWidth = box.clientWidth || stageEl.clientWidth;
+			const landscape = contentWidth / 1.5;
+			const height = Math.max(160, Math.floor(Math.min(available, landscape)));
+			photo.style.width = '100%';
+			photo.style.height = `${height}px`;
+			photo.style.objectFit = 'cover';
+			photo.style.objectPosition = 'center';
+			stageEl.style.setProperty('--photo-w', '100%');
+			stageEl.style.setProperty('--photo-max-h', `${height}px`);
+			layoutWindow();
+			return;
+		}
 		const sideRoom = isWide ? 280 : 0;
 		const maxWidth = Math.min(46 * 16, Math.max(160, stageEl.clientWidth - sideRoom));
 		const width = Math.floor(Math.min(maxWidth, available * ratio));
 		photo.style.width = '';
 		photo.style.height = '';
+		photo.style.objectFit = '';
+		photo.style.objectPosition = '';
 		index.style.width = '';
 		if (width > 0) {
 			stageEl.style.setProperty('--photo-w', `${width}px`);

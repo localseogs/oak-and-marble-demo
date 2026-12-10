@@ -132,6 +132,7 @@ const stages = [
 									style={`object-position: ${stage.focus}; object-fit: ${stage.fit}`}
 									decoding="async"
 								/>
+								<p class="process-caption">{stage.caption}</p>
 							</figure>
 							<div class="process-copy">
 								<p class="kicker">Our process</p>
@@ -237,8 +238,7 @@ const stages = [
 	const railLabel = root?.querySelector<HTMLElement>('[data-process-label]');
 
 	const reducedNow = () => document.documentElement.getAttribute('data-a11y-motion') === 'reduce';
-	const phone = window.matchMedia('(max-width: 799px)');
-	const stackedNow = () => reducedNow() || phone.matches;
+	const stackedNow = () => reducedNow();
 
 	const ease = (value: number) => {
 		const t = Math.min(1, Math.max(0, value));
@@ -400,7 +400,6 @@ const stages = [
 
 		window.addEventListener('scroll', onScroll, { passive: true });
 		window.addEventListener('resize', paint);
-		phone.addEventListener('change', () => paint());
 		new MutationObserver(paint).observe(document.documentElement, {
 			attributes: true,
 			attributeFilter: ['data-a11y-motion'],
